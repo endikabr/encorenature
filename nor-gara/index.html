@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="eu" data-lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nor gara: Encore Nature</title>
+<meta name="description" content="Encore Nature, Bilboko musika elektronikoko kolektiboa. Colectivo de música electrónica de Bilbao.">
+<meta property="og:title" content="Nor gara: Encore Nature">
+<meta property="og:description" content="Encore Nature, Bilboko musika elektronikoko kolektiboa. Colectivo de música electrónica de Bilbao.">
+<meta name="theme-color" content="#E4E2DC">
+
+<style>
+/*
+VOICE: crudo y directo, como un cartel pegado en la pared del gaztetxe; frases cortas y concretas.
+IDEA: la pared de la Office: cartel con el logo, cinta verde de obra, y el line-up de todos los que han pinchado.
+PICTURE: la foto real de la pared verde a todo el ancho con la cinta, el logo debajo y las portadas de los sets que más suenan.
+COLOUR and TYPE: pared #E4E2DC, negro puro, verde del logo #00E04B solo en cinta y subrayado; Anton de los carteles + Times.
+LAYOUT: barra con el logo; cabecera centrada como un cartel; el resto alineado a la izquierda con reglas gruesas; bandas negras.
+*/
+@font-face{font-family:"AntonLocal";src:url("../assets/fonts/Anton-Regular.ttf") format("truetype");font-display:swap}
+:root{color-scheme:light;
+  --wall:#E4E2DC;--ink:#000;--soft:#4A4A4A;--green:#00E04B;--mark:rgba(90,255,60,.55);
+  --display:"AntonLocal","Anton",Impact,"Arial Narrow",sans-serif;
+  --text:"Times New Roman",Times,"Liberation Serif",serif;
+  --pad:max(5vw,18px);--edge:calc(var(--pad) + max(0px,(100vw - 1180px) / 2))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--green)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html[data-lang=eu] .es,html[data-lang=es] .eu{display:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:clamp(24px,2.6vw,30px)}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.band{padding:clamp(44px,6vw,88px) 0}
+.rule{border-top:3px solid var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+mark{background:linear-gradient(to bottom,transparent 52%,var(--mark) 52%,var(--mark) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.55;max-width:34em}
+.page-head{padding-top:clamp(36px,5vw,64px)}
+.page-head h1{font-size:clamp(46px,7.4vw,92px);line-height:.95}
+.page-head .lead{margin-top:16px}
+
+.top{border-bottom:3px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:0 26px;flex-wrap:wrap;min-height:62px}
+.top .home{display:block;width:96px;padding:8px 0;color:var(--ink)}
+.top .home svg{display:block;width:100%;height:auto;fill:currentColor}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.top nav a{text-decoration:none;font-size:17px;padding:12px 0}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--green)}
+.top nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.lang{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:16px}
+.lang button{font:inherit;color:inherit;background:none;border:0;padding:10px 4px;cursor:pointer;min-width:44px;min-height:44px}
+.lang button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+.wall{position:relative;height:clamp(200px,28vw,340px);overflow:hidden;background:#0d2a17}
+.wall img{width:100%;height:100%;object-fit:cover;display:block}
+.tape{position:absolute;left:-5%;right:-5%;bottom:18%;height:38px;background:var(--green);color:#000;transform:rotate(-2deg);overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tape .track{display:flex;width:max-content;height:100%;align-items:center;animation:tape 70s linear infinite}
+.tape span{font-family:var(--display);font-size:17px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding-right:30px}
+.tape.still .track{animation:none}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape .track{animation:none}}
+
+.play{position:absolute;left:0;bottom:0;width:clamp(52px,6vw,76px);height:clamp(52px,6vw,76px);background:#000}
+.play::after{content:"";position:absolute;inset:28% 24% 28% 36%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+a:hover>.play,a:focus-visible>.play{background:var(--green)}
+a:hover>.play::after,a:focus-visible>.play::after{background:#000}
+.blocked{display:grid;place-items:center;padding:24px;color:#EDEDED;text-align:center;background:#000}
+
+.night{background:#000;color:#EDEDED;overflow:hidden}
+.night .grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.night h2,.night h3{color:#fff}
+.night p{margin-top:16px;max-width:34em}
+.night .soft{color:#BDBDBD}
+.stack{position:relative}
+.stack img{width:100%;aspect-ratio:7/10;object-fit:cover;display:block}
+.stack .tape{bottom:13%;left:-10%;right:-16%;transform:rotate(-7deg)}
+.big{display:inline-block;margin-top:12px;font-family:var(--display);font-size:clamp(32px,5.4vw,60px);line-height:1.15;text-decoration-thickness:3px;text-underline-offset:8px;overflow-wrap:anywhere}
+
+.foot{border-top:3px solid var(--ink);padding:clamp(32px,4vw,52px) 0 40px}
+.foot .ig a{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);line-height:1.1;text-decoration-thickness:3px;text-underline-offset:6px}
+.foot p{margin-top:10px;max-width:42em}
+.foot .small{margin-top:20px;color:var(--soft);font-size:15px}
+
+@media (max-width:900px){
+  .night .grid{grid-template-columns:minmax(0,1fr);align-items:start}
+  .stack{max-width:340px}
+}
+@media (max-width:600px){
+  .top .home{width:84px}
+  .top nav{order:3;flex-basis:100%;gap:0 20px;border-top:1px solid rgba(0,0,0,.25)}
+  .tape{height:32px}.tape span{font-size:15px}
+}
+
+.about{padding-top:clamp(20px,3vw,32px);padding-bottom:clamp(44px,6vw,80px)}
+.about .lead+.lead{margin-top:16px}
+.lineup{text-align:center}
+.lineup ul{list-style:none;margin:clamp(26px,3.4vw,40px) 0 0;padding:0;display:grid;gap:clamp(20px,2.6vw,30px)}
+.lineup h3{font-size:clamp(38px,6.4vw,80px);line-height:1}
+.lineup .t2 h3{font-size:clamp(26px,3.6vw,42px)}
+.lineup p{margin-top:6px}
+.crew{margin-top:clamp(20px,3vw,30px);font-family:var(--display);font-size:clamp(26px,3.2vw,42px);line-height:1.3;text-transform:uppercase}
+.crew small{font-family:var(--text);font-size:.45em;text-transform:none;color:var(--soft)}
+.crew .sep{color:#8C8A84;padding:0 .2em}
+.next-step{margin-top:clamp(24px,3vw,34px);font-size:19px}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" data-in href="../index.html" aria-label="Encore Nature"><svg role="img" aria-label="Encore Nature" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4000 1891"><path d="M3526.52,614.28 L3383.00,613.89 L3360.48,584.37 L3343.19,564.56 L3314.64,533.68 L3291.15,510.57 L3245.90,470.76 L3223.76,453.28 L3194.05,430.76 L3147.63,398.91 L3064.71,348.80 L2981.78,306.08 L2934.40,284.14 L2880.22,261.61 L2792.83,229.37 L2713.40,204.12 L2622.71,179.66 L2532.01,159.07 L2441.52,142.56 L2429.28,141.20 L2429.09,143.53 L2431.42,145.86 L2430.45,147.22 L2428.31,147.22 L2294.51,122.95 L2234.89,116.73 L2149.83,110.52 L2076.81,107.61 L2032.72,107.22 L1935.43,107.61 L1815.02,113.63 L1738.70,120.04 L1624.90,133.82 L1536.54,148.19 L1451.48,165.09 L1358.65,187.42 L1251.65,218.69 L1163.09,249.57 L1066.96,289.18 L1023.85,309.19 L972.97,335.02 L942.09,351.91 L894.51,380.07 L850.43,408.62 L802.85,442.22 L774.11,464.74 L737.40,496.01 L712.16,519.31 L674.67,558.15 L629.43,613.89 L480.28,614.47 L478.53,613.11 L499.89,586.70 L538.73,544.75 L584.76,501.64 L644.77,452.90 L683.41,424.74 L729.83,393.86 L766.34,371.33 L811.59,345.70 L848.68,325.89 L911.02,295.21 L987.34,261.41 L1046.96,238.11 L1101.14,218.50 L1208.34,184.51 L1304.47,158.88 L1403.90,136.54 L1532.07,113.43 L1654.81,96.93 L1777.35,85.47 L1936.01,77.31 L2010.58,76.92 L2070.40,77.31 L2136.62,80.03 L2265.76,88.38 L2397.24,102.36 L2493.37,116.35 L2617.27,139.46 L2727.77,165.09 L2827.20,193.06 L2928.77,226.65 L3019.46,261.41 L3064.71,280.83 L3124.33,308.80 L3200.65,348.61 L3245.90,374.63 L3291.15,403.18 L3359.70,451.15 L3421.65,501.25 L3459.13,536.01 L3495.83,574.47 L3527.88,612.14 Z  M2999.46,1041.91 L2793.99,1041.91 L2790.69,1040.55 L2685.43,751.38 L2680.19,731.38 L2678.64,710.41 L2679.80,698.17 L2682.33,688.27 L2687.96,675.06 L2694.17,665.16 L2701.16,656.81 L2710.10,649.23 L2720.00,643.21 L2734.37,637.58 L2748.74,634.86 L2759.81,634.09 L3869.09,634.09 L3876.86,634.67 L3885.60,637.19 L3897.83,643.21 L3912.40,656.23 L3918.42,665.16 L3921.13,671.37 L3922.88,678.36 L3923.08,686.13 L3920.94,693.90 L3914.92,701.47 L3905.60,706.72 L3892.39,708.08 L3827.14,707.88 L3825.01,708.66 L3825.98,714.87 L3830.64,725.94 L3830.05,730.41 L3842.10,763.42 L3846.76,781.10 L3848.12,799.93 L3844.81,822.07 L3838.99,836.44 L3832.77,846.35 L3823.84,856.45 L3815.88,862.86 L3806.17,868.68 L3791.80,873.92 L3769.66,877.42 L3553.12,877.42 L3548.66,875.09 L3539.92,874.31 L3530.98,871.40 L3521.08,865.77 L3510.01,855.86 L3503.41,846.35 L3500.30,838.58 L3499.14,831.98 L3500.50,820.91 L3502.83,816.44 L3508.85,810.62 L3518.75,807.12 L3568.47,806.93 L3583.03,805.57 L3591.77,803.43 L3602.84,797.99 L3609.83,792.17 L3616.63,784.40 L3624.20,769.06 L3626.34,750.22 L3624.20,734.68 L3621.48,726.91 L3621.48,719.34 L3618.18,710.41 L3614.88,707.88 L3496.81,708.27 L3481.27,710.99 L3473.50,714.10 L3464.76,719.92 L3457.97,726.91 L3449.42,742.45 L3446.90,760.12 L3449.42,776.63 L3451.75,782.26 L3450.39,784.20 L3243.76,784.40 L3240.46,784.20 L3238.52,782.26 L3226.28,745.75 L3223.56,722.64 L3224.34,709.24 L3226.09,701.47 L3223.76,699.34 L2952.07,699.14 L2941.97,700.11 L2932.46,702.64 L2917.70,711.57 L2911.68,718.18 L2905.66,728.47 L2902.94,735.85 L2901.00,746.92 L2901.00,754.69 L2902.94,767.89 L3001.59,1038.61 L3001.79,1040.74 Z  M1320.00,1047.54 L1248.15,1047.15 L1219.41,1041.33 L1200.57,1032.39 L1186.20,1021.32 L1175.13,1008.70 L1162.90,986.56 L1159.01,974.52 L1156.10,958.01 L1155.90,942.48 L1159.21,919.17 L1167.17,893.93 L1207.95,782.26 L1212.61,760.12 L1211.25,742.45 L1208.34,734.10 L1202.90,724.78 L1192.80,714.10 L1184.06,708.66 L1175.13,705.55 L1156.49,703.03 L1121.14,702.83 L1116.68,704.97 L842.66,704.97 L838.19,702.25 L775.27,702.25 L768.28,707.11 L761.87,725.94 L758.76,729.24 L746.72,762.26 L737.60,781.68 L721.09,805.95 L706.72,821.68 L681.28,843.24 L653.70,860.14 L626.12,871.40 L615.05,874.31 L595.05,877.03 L365.31,877.61 L355.21,874.51 L349.78,870.43 L345.89,865.19 L343.37,857.42 L343.56,848.48 L349.39,834.11 L354.24,827.51 L362.98,818.97 L377.35,810.42 L390.75,807.12 L448.24,806.73 L465.91,803.82 L487.85,795.27 L506.69,783.43 L525.33,767.89 L540.29,750.22 L548.64,735.85 L560.29,704.97 L558.74,702.25 L441.44,702.64 L424.93,705.36 L415.80,708.27 L392.89,719.73 L369.58,737.98 L354.44,755.66 L346.28,770.03 L342.20,782.26 L339.87,784.01 L132.08,784.40 L129.94,784.01 L128.77,782.26 L141.98,749.05 L156.35,725.17 L176.35,701.47 L194.03,685.16 L224.90,663.02 L245.88,651.76 L269.18,643.02 L296.76,637.58 L1359.82,637.00 L1374.19,637.78 L1385.06,639.91 L1400.60,645.93 L1410.50,652.54 L1420.21,661.86 L1426.43,670.60 L1432.45,681.67 L1435.75,692.73 L1437.50,703.80 L1437.11,720.31 L1434.39,734.68 L1429.15,751.38 L1322.34,1045.21 Z  M2637.08,1047.54 L2258.00,1047.54 L2244.79,1046.76 L2230.42,1044.43 L2209.45,1038.61 L2195.66,1032.98 L2174.10,1021.91 L2156.43,1010.25 L2138.76,996.27 L2125.55,984.04 L2111.76,969.08 L2093.51,943.06 L2082.24,920.34 L2036.61,795.47 L2035.83,786.73 L2037.00,780.13 L2040.30,774.30 L2049.23,768.47 L2058.16,767.31 L2204.01,767.31 L2211.58,767.89 L2220.52,770.61 L2233.72,779.35 L2244.79,792.55 L2251.00,806.54 L2282.85,894.90 L2291.98,912.57 L2307.91,931.41 L2328.49,947.92 L2344.22,956.27 L2367.53,962.48 L2497.83,962.67 L2500.75,961.32 L2432.00,772.36 L2423.26,753.52 L2412.00,739.15 L2393.16,722.64 L2374.13,711.38 L2353.15,705.16 L1791.72,704.58 L1777.35,705.36 L1764.34,708.27 L1744.33,716.82 L1726.66,728.27 L1713.84,739.15 L1700.06,754.69 L1690.93,769.06 L1642.96,899.36 L1640.63,908.30 L1639.85,924.81 L1642.96,938.01 L1651.31,952.38 L1661.41,961.70 L1673.64,967.53 L1695.59,970.44 L1781.82,970.83 L1788.42,968.31 L1803.18,977.82 L1807.84,984.43 L1809.78,992.19 L1808.81,1005.40 L1805.51,1014.33 L1797.55,1026.37 L1788.42,1035.50 L1779.68,1041.52 L1765.31,1047.15 L1503.33,1047.54 L1491.29,1046.76 L1477.31,1044.04 L1462.35,1038.61 L1451.48,1032.39 L1439.24,1022.10 L1431.09,1012.00 L1421.96,995.49 L1416.52,977.82 L1415.75,950.25 L1417.30,939.18 L1421.77,922.47 L1460.80,815.47 L1460.99,808.67 L1464.88,804.40 L1476.53,769.06 L1487.02,746.92 L1495.56,732.55 L1516.15,705.94 L1531.10,691.38 L1545.28,679.53 L1564.12,666.13 L1579.26,657.39 L1597.32,648.85 L1613.83,643.02 L1638.11,638.16 L1652.48,637.00 L2492.40,637.39 L2510.07,640.30 L2528.71,645.93 L2547.55,654.67 L2561.34,662.83 L2577.46,674.29 L2590.66,685.74 L2603.87,699.34 L2615.33,713.71 L2624.45,729.24 L2635.13,752.35 L2700.97,933.54 L2707.96,961.32 L2708.74,977.82 L2706.02,994.33 L2700.39,1008.70 L2690.48,1023.07 L2675.72,1035.89 L2656.89,1044.24 Z  M915.48,1047.54 L828.29,1047.54 L804.01,1044.04 L789.06,1038.61 L771.97,1027.15 L762.06,1016.47 L751.00,997.63 L745.95,981.12 L744.59,969.08 L745.17,950.25 L748.66,933.54 L804.79,777.80 L808.28,771.97 L1013.94,771.58 L1016.08,772.36 L1016.27,775.66 L920.14,1039.77 L917.43,1046.38 Z  M412.70,1044.24 L169.75,1044.63 L144.31,1041.13 L123.34,1032.98 L106.64,1021.32 L94.21,1007.73 L85.08,992.19 L80.61,981.12 L78.09,970.05 L76.92,969.47 L76.92,929.66 L82.94,908.30 L93.04,879.56 L97.90,877.81 L307.83,878.39 L308.22,880.53 L297.92,910.43 L297.73,926.94 L303.75,943.64 L311.13,952.96 L315.60,956.46 L325.50,961.90 L339.87,964.81 L437.17,965.20 L448.82,969.08 L453.67,972.58 L458.53,978.99 L461.64,988.89 L460.86,999.96 L457.75,1008.70 L450.18,1020.93 L441.44,1029.87 L433.67,1035.50 L422.80,1041.52 Z  M3728.88,1044.24 L3470.20,1044.82 L3443.79,1041.52 L3422.81,1035.89 L3396.21,1024.62 L3371.93,1010.45 L3348.63,993.36 L3325.52,971.61 L3305.13,946.94 L3291.15,923.64 L3273.47,879.56 L3274.64,878.00 L3277.94,877.81 L3486.90,878.00 L3488.65,879.56 L3500.30,909.27 L3513.31,927.52 L3533.12,945.39 L3545.55,953.55 L3558.56,959.57 L3567.49,962.48 L3586.33,965.00 L3679.16,965.39 L3683.43,962.87 L3693.34,962.67 L3697.80,965.59 L3710.04,968.50 L3722.08,974.52 L3733.15,983.26 L3739.36,990.06 L3745.38,998.99 L3750.04,1013.17 L3749.27,1026.37 L3745.38,1034.14 L3737.61,1040.94 Z  M2043.79,1814.25 L1964.17,1814.44 L1882.41,1812.30 L1808.42,1808.81 L1728.80,1803.18 L1661.41,1796.96 L1594.02,1789.19 L1460.22,1768.80 L1387.39,1754.82 L1322.14,1740.45 L1244.85,1721.03 L1185.23,1704.13 L1114.54,1681.61 L1049.29,1658.50 L992.97,1636.36 L939.95,1613.64 L873.54,1582.18 L819.35,1553.63 L775.27,1528.38 L721.09,1494.20 L675.84,1462.55 L629.43,1426.82 L591.75,1394.77 L561.45,1366.81 L538.54,1343.50 L499.89,1300.39 L470.57,1262.91 L447.26,1229.70 L416.78,1177.85 L413.28,1168.92 L408.23,1161.15 L404.54,1151.24 L400.46,1144.64 L398.91,1138.04 L394.44,1130.27 L392.89,1122.50 L388.03,1113.76 L384.54,1100.56 L379.88,1090.46 L374.44,1071.82 L375.22,1070.65 L378.52,1070.26 L562.62,1070.65 L583.79,1118.23 L588.45,1125.03 L591.94,1133.57 L596.99,1140.17 L598.16,1144.64 L615.05,1171.83 L637.19,1204.26 L674.29,1250.67 L691.38,1269.51 L719.92,1298.84 L766.34,1341.17 L811.97,1377.88 L848.10,1404.09 L894.51,1434.97 L942.09,1463.33 L1032.59,1510.90 L1077.25,1531.49 L1137.65,1556.54 L1230.48,1590.33 L1275.73,1604.90 L1344.28,1624.51 L1426.04,1644.71 L1541.98,1667.62 L1650.34,1683.94 L1760.84,1695.59 L1837.16,1701.22 L1890.18,1703.55 L1989.61,1705.69 L2113.32,1703.94 L2221.68,1698.11 L2339.75,1686.66 L2441.52,1672.48 L2546.58,1653.25 L2645.82,1630.34 L2745.44,1602.18 L2798.46,1584.70 L2866.82,1559.65 L2935.18,1531.49 L2979.65,1510.90 L3055.97,1471.87 L3109.96,1440.02 L3148.21,1415.36 L3192.88,1383.90 L3246.29,1341.37 L3284.16,1307.19 L3314.84,1276.12 L3351.93,1233.78 L3375.04,1204.26 L3397.37,1171.83 L3414.27,1144.64 L3415.44,1140.17 L3420.29,1133.57 L3429.81,1112.60 L3434.66,1104.83 L3438.16,1095.31 L3442.82,1087.16 L3446.51,1076.09 L3449.81,1070.65 L3628.28,1070.26 L3631.58,1070.65 L3632.36,1071.82 L3627.70,1082.89 L3624.40,1097.26 L3619.93,1105.99 L3618.57,1113.76 L3613.33,1123.67 L3604.59,1147.94 L3599.15,1156.88 L3595.85,1165.61 L3590.80,1173.38 L3587.11,1182.32 L3558.56,1230.67 L3512.92,1292.82 L3488.07,1321.56 L3450.39,1361.18 L3413.88,1395.16 L3376.21,1427.20 L3328.82,1463.71 L3292.31,1489.15 L3244.73,1519.64 L3191.72,1550.91 L3138.70,1579.07 L3084.52,1605.09 L2979.65,1649.76 L2926.63,1669.57 L2866.82,1689.76 L2781.76,1715.40 L2728.74,1729.57 L2606.20,1757.35 L2528.71,1771.72 L2455.89,1783.17 L2342.09,1797.16 L2204.01,1808.42 L2144.19,1811.53 Z  M1727.63,1316.31 L1639.27,1316.70 L1634.61,1314.76 L1634.03,1138.04 L1635.19,1135.90 L1728.80,1135.71 L1729.77,1138.04 L1729.38,1184.45 L1729.96,1187.75 L1732.10,1189.50 L1945.33,1189.31 L1949.60,1191.06 L1950.38,1215.33 L1948.63,1218.63 L1946.50,1219.21 L1768.61,1219.21 L1760.84,1219.99 L1751.91,1223.29 L1743.17,1229.70 L1736.95,1236.30 L1730.74,1248.54 L1729.57,1259.61 L1729.57,1312.63 Z  M1176.30,1375.93 L1146.58,1376.13 L1134.54,1374.58 L1114.54,1365.64 L1105.61,1358.84 L1096.67,1349.91 L1087.55,1335.93 L1084.24,1328.16 L1081.91,1317.09 L1080.94,1251.84 L1079.20,1243.10 L1073.95,1233.00 L1066.96,1225.82 L1055.89,1219.80 L1044.82,1218.24 L992.97,1218.05 L990.64,1219.80 L990.06,1244.07 L992.78,1254.17 L992.58,1374.58 L988.50,1376.13 L945.39,1375.74 L933.16,1371.86 L922.09,1365.84 L913.35,1358.84 L903.44,1346.03 L900.34,1340.20 L896.65,1328.16 L895.68,1253.01 L896.26,1196.69 L897.62,1188.92 L900.14,1187.75 L1129.88,1187.95 L1138.81,1189.11 L1153.19,1195.13 L1160.76,1201.15 L1169.30,1211.06 L1174.16,1219.80 L1177.27,1230.87 L1177.85,1373.41 Z  M1438.27,1375.74 L1310.10,1375.93 L1304.47,1374.77 L1299.03,1371.86 L1290.10,1365.84 L1284.27,1360.20 L1278.06,1350.11 L1275.14,1340.20 L1275.14,1302.72 L1277.47,1292.82 L1280.97,1286.02 L1290.10,1275.92 L1299.03,1269.90 L1311.07,1265.82 L1459.25,1265.82 L1461.58,1264.07 L1461.58,1259.61 L1458.86,1255.14 L1457.69,1248.54 L1454.78,1241.94 L1450.90,1236.30 L1442.55,1228.73 L1430.51,1223.10 L1275.73,1222.32 L1274.17,1218.63 L1274.17,1191.06 L1275.73,1187.95 L1497.89,1188.34 L1512.26,1191.83 L1518.87,1194.74 L1528.77,1201.35 L1538.87,1211.06 L1548.39,1225.23 L1551.49,1233.00 L1554.02,1245.24 L1554.60,1254.17 L1551.88,1259.61 L1552.08,1288.35 L1550.91,1290.68 L1400.60,1291.07 L1395.16,1293.01 L1390.50,1297.09 L1387.59,1307.19 L1387.59,1332.43 L1387.98,1338.07 L1391.08,1345.83 L1395.16,1349.13 L1398.46,1350.49 L1438.27,1351.27 L1439.63,1355.74 L1439.83,1373.41 Z  M2137.59,1309.71 L2052.53,1309.91 L2047.87,1308.16 L2047.68,1250.67 L2049.23,1237.47 L2052.34,1227.56 L2058.55,1216.50 L2065.74,1207.56 L2076.81,1198.24 L2089.04,1191.83 L2100.11,1188.72 L2108.85,1187.95 L2135.46,1187.75 L2138.76,1188.53 L2140.12,1190.08 L2140.31,1306.02 L2139.73,1308.16 Z  M2968.58,1375.93 L2853.61,1375.74 L2848.17,1374.58 L2833.80,1368.55 L2817.10,1356.32 L2808.17,1345.83 L2801.76,1333.99 L2798.26,1322.53 L2797.68,1314.76 L2798.26,1237.47 L2801.37,1225.23 L2808.36,1213.58 L2817.10,1203.68 L2828.17,1195.33 L2835.94,1191.64 L2850.31,1188.14 L3106.66,1187.75 L3109.96,1188.72 L3111.51,1191.06 L3111.32,1217.66 L3110.15,1220.96 L3107.82,1222.32 L3077.91,1221.93 L3075.78,1222.90 L3075.19,1227.56 L3077.53,1234.17 L3077.33,1248.54 L3075.39,1260.77 L3072.09,1269.51 L3064.71,1280.00 L3053.64,1290.29 L3042.57,1296.51 L3033.83,1299.03 L3023.73,1300.00 L2908.96,1300.00 L2907.02,1297.09 L2907.21,1271.65 L2908.38,1268.35 L2909.93,1267.57 L2947.60,1267.76 L2957.51,1265.63 L2964.11,1262.13 L2972.66,1255.14 L2978.68,1246.40 L2981.59,1238.63 L2984.50,1224.26 L2981.78,1221.93 L2922.16,1222.71 L2909.54,1228.73 L2901.77,1236.30 L2896.14,1247.37 L2894.98,1256.31 L2894.78,1294.95 L2896.14,1311.46 L2898.67,1320.39 L2906.63,1330.88 L2918.86,1337.48 L2968.58,1338.84 L2969.94,1341.37 L2970.13,1373.41 Z  M2282.47,1375.55 L2050.40,1375.93 L2048.06,1375.16 L2047.29,1373.41 L2047.68,1344.67 L2049.23,1342.34 L2052.53,1341.76 L2193.91,1341.95 L2204.01,1340.98 L2212.75,1337.09 L2222.65,1327.77 L2225.95,1322.72 L2228.67,1314.76 L2230.03,1234.17 L2233.33,1221.93 L2239.74,1211.06 L2253.72,1198.43 L2260.33,1194.74 L2270.23,1191.64 L2322.08,1191.44 L2324.22,1194.36 L2324.02,1322.53 L2322.86,1336.90 L2316.64,1351.27 L2307.91,1361.56 L2299.75,1367.78 Z  M2499.97,1375.74 L2408.31,1376.13 L2404.62,1374.58 L2404.81,1239.80 L2408.31,1225.23 L2411.03,1219.80 L2415.49,1213.19 L2423.84,1204.26 L2439.38,1194.55 L2454.72,1191.25 L2713.40,1191.06 L2715.92,1192.22 L2716.89,1194.36 L2716.70,1216.50 L2715.53,1219.41 L2713.40,1220.57 L2535.51,1220.38 L2523.28,1223.10 L2514.34,1228.92 L2505.60,1239.80 L2501.91,1250.67 L2501.91,1373.41 Z  M1866.88,1375.74 L1637.14,1375.93 L1634.80,1375.16 L1634.03,1373.41 L1634.22,1343.50 L1635.97,1341.37 L1638.11,1340.98 L1785.12,1340.78 L1796.19,1337.48 L1807.26,1329.71 L1814.05,1321.56 L1817.35,1314.76 L1819.10,1307.19 L1822.79,1303.89 L1913.29,1304.66 L1914.26,1308.16 L1913.48,1328.16 L1910.96,1338.07 L1907.46,1345.83 L1901.25,1354.77 L1890.18,1365.06 L1877.94,1371.86 Z " fill-rule="evenodd"/></svg></a>
+    <nav aria-label="Orriak / Páginas">
+      <a data-in href="../office-sets/index.html"><span class="eu" lang="eu">Office Sets</span><span class="es" lang="es">Office Sets</span></a>
+      <a data-in href="../nor-gara/index.html" aria-current="page"><span class="eu" lang="eu">Nor gara</span><span class="es" lang="es">Quiénes somos</span></a>
+      <a data-in href="../dosierra/index.html"><span class="eu" lang="eu">Dosierra</span><span class="es" lang="es">Dosier</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Hizkuntza / Idioma">
+      <button type="button" id="btn-eu" lang="eu" aria-pressed="true">Euskaraz</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" id="btn-es" lang="es" aria-pressed="false">Castellano</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head wrap">
+    <h1><span class="eu" lang="eu">Nor gara</span><span class="es" lang="es">Quiénes somos</span></h1>
+  </section>
+
+  <section class="about wrap">
+    <p class="lead eu" lang="eu">Encore Nature <mark>Bilboko musika elektronikoko kolektibo bat</mark> da. Festak denboraldika antolatzen ditugu —laugarrenean gaude—, techno, drum &amp; bass eta artista gonbidatuekin, eta <a data-in href="../office-sets/index.html">Office Setak</a> grabatzen ditugu.</p>
+    <p class="lead es" lang="es">Encore Nature es un <mark>colectivo de música electrónica de Bilbao</mark>. Organizamos fiestas por temporadas —vamos por la cuarta— con techno, drum &amp; bass y artistas invitados, y grabamos los <a data-in href="../office-sets/index.html">Office Sets</a>.</p>
+  </section>
+
+  <section class="band rule lineup" aria-labelledby="festa">
+    <div class="wrap">
+      <h2 id="festa"><span class="eu" lang="eu">Festa bat baino gehiago</span><span class="es" lang="es">Más que una fiesta</span></h2>
+      <ul>
+        <li><h3><span class="eu" lang="eu">Merkatu sortzailea</span><span class="es" lang="es">Mercado creativo</span></h3>
+          <p><span class="eu" lang="eu">Tokiko marken merkatua.</span><span class="es" lang="es">Con marcas locales.</span></p></li>
+        <li><h3>Graffesta</h3>
+          <p><span class="eu" lang="eu">Zuzeneko hiri-artea.</span><span class="es" lang="es">Arte urbano en directo.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2><span class="eu" lang="eu">Hauekin lan egin dugu</span><span class="es" lang="es">Hemos trabajado con</span></h2>
+      <p class="crew"><span>David Mallada <small>(Aquasella)</small></span><span class="sep" aria-hidden="true">/</span> <span>Blvck Pudding</span><span class="sep" aria-hidden="true">/</span> <span>Jarrera Klubb</span><span class="sep" aria-hidden="true">/</span> <span>Sastraka Gaztetxea <small>(Portugalete)</small></span></p>
+      <p class="next-step"><span class="eu" lang="eu">Gurekin festa bat antolatu nahi baduzu, ikusi <a data-in href="../dosierra/index.html">dosierra</a>.</span><span class="es" lang="es">Si quieres montar una fiesta con nosotros, mira el <a data-in href="../dosierra/index.html">dosier</a>.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="ig"><a href="https://www.instagram.com/encorenature/">@encorenature</a></p>
+    <p><span class="eu" lang="eu">Idatz iezaguzu Instagramen edo, festa bat antolatzeko, <a href="mailto:endikabr@gmail.com">endikabr@gmail.com</a> helbidera. Office Set guztiak YouTuben: <a href="https://www.youtube.com/channel/UCo2qzivn4kghdH7Z7auEcPg">@EncoreNature</a>.</span><span class="es" lang="es">Escríbenos por Instagram o, para organizar una fiesta, a <a href="mailto:endikabr@gmail.com">endikabr@gmail.com</a>. Todos los Office Sets en YouTube: <a href="https://www.youtube.com/channel/UCo2qzivn4kghdH7Z7auEcPg">@EncoreNature</a>.</span></p>
+    <p class="small">Encore Nature, Bilbo</p>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const btnEu = document.getElementById('btn-eu');
+  const btnEs = document.getElementById('btn-es');
+  const inLinks = document.querySelectorAll('a[data-in]');
+  const setLang = (l, save) => {
+    root.dataset.lang = l;
+    root.lang = l;
+    btnEu.setAttribute('aria-pressed', String(l === 'eu'));
+    btnEs.setAttribute('aria-pressed', String(l === 'es'));
+    inLinks.forEach(a => {
+      const base = a.getAttribute('href').split('#')[0];
+      a.setAttribute('href', l === 'es' ? base + '#es' : base);
+    });
+    if (save) { try { localStorage.setItem('encore-lang', l); } catch (e) {} }
+  };
+  let start = 'eu';
+  try { if (localStorage.getItem('encore-lang') === 'es') start = 'es'; } catch (e) {}
+  if (location.hash === '#es') start = 'es';
+  setLang(start, false);
+  btnEu.addEventListener('click', () => setLang('eu', true));
+  btnEs.addEventListener('click', () => setLang('es', true));
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const ytUrl = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+  const embed = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const blockedHtml = id => `<div class="blocked"><p><span class="eu" lang="eu">Bideoa ezin da hemen ikusi.</span><span class="es" lang="es">El vídeo no se puede ver aquí.</span> <a href="${ytUrl(id)}">YouTube</a></p></div>`;
+  const plain = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
+}
+</script>
+</body>
+</html>
