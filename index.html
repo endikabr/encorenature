@@ -59,9 +59,9 @@ mark{background:linear-gradient(to bottom,transparent 52%,var(--mark) 52%,var(--
 
 .wall{position:relative;height:clamp(200px,28vw,340px);overflow:hidden;background:#0d2a17}
 .wall img{width:100%;height:100%;object-fit:cover;display:block}
-.tape{position:absolute;left:-5%;right:-5%;bottom:18%;height:38px;background:var(--green);color:#000;transform:rotate(-2deg);overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tape{position:absolute;left:-5%;right:-5%;bottom:16%;height:40px;background:var(--green);color:#000;transform:rotate(-2deg);overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .tape .track{display:flex;width:max-content;height:100%;align-items:center;animation:tape 70s linear infinite}
-.tape span{font-family:var(--display);font-size:17px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding-right:30px}
+.tape span{font-family:var(--display);font-size:32px;line-height:1;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding-right:.85em}
 .tape.still .track{animation:none}
 @keyframes tape{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tape .track{animation:none}}
@@ -94,7 +94,7 @@ a:hover>.play::after,a:focus-visible>.play::after{background:#000}
 @media (max-width:600px){
   .top .home{width:84px}
   .top nav{order:3;flex-basis:100%;gap:0 20px;border-top:1px solid rgba(0,0,0,.25)}
-  .tape{height:32px}.tape span{font-size:15px}
+  .tape{height:34px}.tape span{font-size:27px}
 }
 
 .hero{text-align:center;padding-top:clamp(34px,5vw,60px);padding-bottom:clamp(34px,5vw,56px)}
