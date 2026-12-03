@@ -66,10 +66,10 @@ mark{background:linear-gradient(to bottom,transparent 52%,var(--mark) 52%,var(--
 @keyframes tape{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tape .track{animation:none}}
 
-.play{position:absolute;left:0;bottom:0;width:clamp(52px,6vw,76px);height:clamp(52px,6vw,76px);background:#000}
-.play::after{content:"";position:absolute;inset:28% 24% 28% 36%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
-a:hover>.play,a:focus-visible>.play{background:var(--green)}
-a:hover>.play::after,a:focus-visible>.play::after{background:#000}
+.play{position:absolute;left:clamp(12px,1.8vw,20px);bottom:clamp(12px,1.8vw,20px);width:clamp(26px,3vw,38px);height:auto;fill:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6));transition:transform .15s ease,fill .15s ease}
+.poster .play{width:clamp(34px,4vw,52px)}
+a:hover>.play,a:focus-visible>.play{fill:var(--green);transform:scale(1.1)}
+@media (prefers-reduced-motion:reduce){.play{transition:none}}
 .blocked{display:grid;place-items:center;padding:24px;color:#EDEDED;text-align:center;background:#000}
 
 .night{background:#000;color:#EDEDED;overflow:hidden}
@@ -154,7 +154,7 @@ a:hover>.play::after,a:focus-visible>.play::after{background:#000}
       <div class="screen" id="screen">
         <a class="poster" id="poster" href="https://www.youtube.com/watch?v=8kYmnJhgCb4">
           <img src="../assets/office/os094.jpg" data-for="8kYmnJhgCb4" alt="" width="1280" height="720">
-          <span class="play" aria-hidden="true"></span>
+          <svg class="play" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><path d="M0 0 20 11 0 22z"/></svg>
           <span class="vh"><span class="eu" lang="eu">Erreproduzitu</span><span class="es" lang="es">Reproducir</span> <span class="pname">BIHOTZA</span></span>
         </a>
       </div>
