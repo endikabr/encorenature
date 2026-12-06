@@ -122,6 +122,19 @@ a:hover>.play,a:focus-visible>.play{border-color:var(--green);box-shadow:0 0 14p
 .slide p{margin-top:2px;color:var(--soft)}
 .more{margin-top:clamp(18px,2.6vw,28px);font-size:19px}
 
+.fest{padding:clamp(40px,5vw,72px) 0 clamp(44px,6vw,80px)}
+.fest-head p{margin-top:6px;color:var(--soft);max-width:40em}
+.strip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,18px);margin-top:clamp(20px,3vw,30px)}
+.strip figure{margin:0}
+.strip img{display:block;width:100%;height:clamp(170px,21vw,290px);object-fit:cover;background:#1a1a1a}
+.strip figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
+@media (max-width:700px){
+  .strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .strip figure:first-child{grid-column:1/-1}
+  .strip img{height:auto;aspect-ratio:4/3}
+  .strip figure:first-child img{aspect-ratio:3/2}
+}
+
 </style>
 </head>
 <body>
@@ -208,6 +221,20 @@ a:hover>.play,a:focus-visible>.play{border-color:var(--green);box-shadow:0 0 14p
     </ol>
     <div class="wrap">
       <p class="more"><span class="eu" lang="eu"><a data-in href="office-sets/index.html">Ikusi 93 Office Setak</a>, izenez izen.</span><span class="es" lang="es"><a data-in href="office-sets/index.html">Ver los 93 Office Sets</a>, nombre a nombre.</span></p>
+    </div>
+  </section>
+
+  <section class="fest rule" aria-labelledby="fest-t">
+    <div class="wrap">
+      <div class="fest-head">
+        <h2 id="fest-t"><span class="eu" lang="eu">Festetan</span><span class="es" lang="es">En las fiestas</span></h2>
+        <p><span class="eu" lang="eu">Musikaz gain, merkatu sortzailea eta mahai-inguruak.</span><span class="es" lang="es">Además de música, mercado creativo y mesas redondas.</span></p>
+      </div>
+      <div class="strip">
+        <figure><img src="assets/fotos/merkatua.jpg" alt="Merkatu sortzaileko postua: eskuz margotutako jertseak, graffitiz betetako horma baten aurrean" width="1600" height="1067" loading="lazy"><figcaption><span class="eu" lang="eu">Merkatu sortzailea: eskuz margotutako arropa.</span><span class="es" lang="es">Mercado creativo: ropa pintada a mano.</span></figcaption></figure>
+        <figure><img src="assets/fotos/adabakiak.jpg" alt="Oihalezko adabakiak mahai baten gainean, eskuak aukeratzen" width="1600" height="1068" loading="lazy"><figcaption><span class="eu" lang="eu">Adabakiak merkatu sortzailean.</span><span class="es" lang="es">Parches en el mercado creativo.</span></figcaption></figure>
+        <figure><img src="assets/fotos/sastraka.jpg" alt="Jendea eserita Sastraka Gaztetxean, agertokiaren aurrean" width="1600" height="1068" loading="lazy"><figcaption><span class="eu" lang="eu">Sastraka Gaztetxea, Portugalete.</span><span class="es" lang="es">Sastraka Gaztetxea, Portugalete.</span></figcaption></figure>
+      </div>
     </div>
   </section>
 

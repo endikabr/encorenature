@@ -110,6 +110,12 @@ a:hover>.play,a:focus-visible>.play{border-color:var(--green);box-shadow:0 0 14p
 .crew .sep{color:#8C8A84;padding:0 .2em}
 .next-step{margin-top:clamp(24px,3vw,34px);font-size:19px}
 
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(24px,3vw,36px);text-align:left}
+.duo figure{margin:0}
+.duo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#1a1a1a}
+.duo figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
+@media (max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
@@ -148,6 +154,10 @@ a:hover>.play,a:focus-visible>.play{border-color:var(--green);box-shadow:0 0 14p
         <li><h3>Graffesta</h3>
           <p><span class="eu" lang="eu">Zuzeneko hiri-artea.</span><span class="es" lang="es">Arte urbano en directo.</span></p></li>
       </ul>
+      <div class="duo">
+        <figure><img src="../assets/fotos/merkatua.jpg" alt="Merkatu sortzaileko postua: eskuz margotutako jertseak, graffitiz betetako horma baten aurrean" width="1600" height="1067" loading="lazy"><figcaption><span class="eu" lang="eu">Merkatu sortzailea: eskuz margotutako arropa.</span><span class="es" lang="es">Mercado creativo: ropa pintada a mano.</span></figcaption></figure>
+        <figure><img src="../assets/fotos/adabakiak.jpg" alt="Oihalezko adabakiak mahai baten gainean, eskuak aukeratzen" width="1600" height="1068" loading="lazy"><figcaption><span class="eu" lang="eu">Adabakiak merkatu sortzailean.</span><span class="es" lang="es">Parches en el mercado creativo.</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
