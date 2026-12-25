@@ -44,4 +44,4 @@ En `index.html`, cada destacado es un bloque `<li class="slide">`: cambia el enl
 ## Dominio
 GitHub > Settings > Pages > Custom domain. En los DNS del dominio: cuatro registros A para `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) y un CNAME para `www` que apunte a `endikabr.github.io`. Después, marcar "Enforce HTTPS".
 
-La fuente Anton se distribuye con licencia SIL Open Font License (`assets/fonts/OFL-Anton.txt`).
+La fuente Goldman (sustituye a Mode VF, la del manual, que es de pago) se distribuye con licencia SIL Open Font License (`assets/fonts/OFL-Goldman.txt`).
