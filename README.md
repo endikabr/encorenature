@@ -1,12 +1,14 @@
 # Encore Nature · web
 
-Web de Encore Nature, colectivo de techno y drum & bass de Bilbao. Se publica con GitHub Pages desde la rama `main`: cada cambio que se guarda aquí sale en la web en uno o dos minutos.
+Web de Encore Nature, colectivo y marca cultural de música electrónica del Gran Bilbao. Se publica con GitHub Pages desde la rama `main`: cada cambio que se guarda aquí sale en la web en uno o dos minutos.
 
 ## Páginas
-- `index.html`: inicio, con el carrusel de los Office Sets más escuchados y las fotos de las fiestas.
-- `office-sets/index.html`: los Office Sets, con reproductor, buscador y "uno al azar".
-- `nor-gara/index.html`: quiénes somos.
-- `dosierra/index.html`: el dosier Encore Nature × Rumble Sound System, con los PDF en `dosier/`.
+- `index.html`: la portada, que son las siete primeras páginas de la guía de identidad, y el paso a los Office Sets.
+- `office-sets/index.html`: las más escuchadas, el reproductor y la lista con todas las sesiones.
+- `dosierra/index.html`: la propuesta de Encore Nature × Rumble Sound System. Los PDF están en `dosier/`.
+- `nor-gara/index.html`: solo lleva a "Quiénes somos", en la portada, para que los enlaces antiguos sigan funcionando.
+
+El aspecto está en `assets/guia.css`; el idioma y la cabecera, en `assets/web.js`; las sesiones, en `assets/sets.js`.
 
 ## Cambiar un texto (desde el iPad o el móvil, en Safari)
 1. Entra en el archivo de la página y pulsa el lápiz (Edit this file).
@@ -14,11 +16,27 @@ Web de Encore Nature, colectivo de techno y drum & bass de Bilbao. Se publica co
 3. Pulsa **Commit changes** y confirma.
 4. En uno o dos minutos está en la web. Si no ves el cambio, recarga o ábrela en una pestaña privada.
 
+En la portada verás `<br class="g">` en medio de las frases en castellano: son los saltos de línea de la guía y solo se notan en ordenador. Si cambias un párrafo, puedes quitarlos.
+
 ## Cambiar una foto
-Las fotos están en `assets/fotos/`. Sube la nueva con **Add file > Upload files**: si tiene el mismo nombre que la anterior (por ejemplo `merkatua.jpg`), la sustituye en todas las páginas. Si tiene otro nombre, busca el de la anterior en la página y cámbialo por el nuevo.
+Están en `assets/guia/` (las de la guía y las del Rumble) y en `assets/fotos/` (mercado, parches y Sastraka). Sube la nueva con **Add file > Upload files** y el mismo nombre que la anterior, y la sustituye.
 
 ## Cambiar colores
-Están al principio de cada página, dentro de `<style>`: `--green` (el verde de la cinta), `--wall` (el fondo) e `--ink` (el negro). Cada página lleva su copia, así que un cambio de color hay que hacerlo en las cuatro.
+Están al principio de `assets/guia.css`, en `:root`: `--amarillo` y `--oscuro`. Se cambian una vez y valen para toda la web.
+
+## Añadir un Office Set nuevo
+En `assets/sets.js`, añade una línea al principio de la lista:
+
+```
+["ID", "095", "NOMBRE", "1:02:33"],
+```
+
+El ID es lo que va después de `watch?v=` en el enlace de YouTube. El reproductor enseña la portada de la última sesión: súbela como `assets/office/os095.jpg` (la de cualquier vídeo está en `https://i.ytimg.com/vi/ID/maxresdefault.jpg`). Si falta, sale el fondo oscuro y funciona igual.
+
+El total se actualiza solo en la página de los Office Sets. En la portada hay que cambiar el 93 a mano: sale en el INDEX y en el separador "02", en los dos idiomas.
+
+## Cambiar las más escuchadas
+En `office-sets/index.html`, cada una es un bloque `<li>` dentro de `id="rail"`: cambia el enlace, el `data-id`, el nombre, el número, la duración y la imagen. Los nombres del INDEX están en `index.html`.
 
 ## Ver los cambios al momento (en el portátil)
 Clona el repositorio y abre `index.html` en el navegador. Edita con cualquier editor y, al guardar y recargar, ves el cambio; con la extensión Live Server de VS Code se recarga sola. Cuando esté como queréis, commit y push.
@@ -29,19 +47,7 @@ GitHub guarda todas las versiones: en la lista de cambios (Commits) o en el hist
 ## Que otra persona pueda editar
 Settings > Collaborators > Add people, con su usuario de GitHub.
 
-## Añadir un Office Set nuevo
-En `office-sets/index.html`, busca `const SETS = [` y añade una línea al principio:
-
-```
-["ID", "095", "NOMBRE", "1:02:33"],
-```
-
-El ID es lo que va después de `watch?v=` en el enlace de YouTube. La portada del reproductor es la del último set (`assets/office/os094.jpg`); si no se cambia, el reproductor sale en negro y funciona igual. Para cambiarla, guarda la nueva como `assets/office/os095.jpg` y actualiza el `src` y el `data-for` de la imagen del reproductor. La portada de cualquier vídeo está en `https://i.ytimg.com/vi/ID/maxresdefault.jpg`.
-
-## Cambiar los destacados del inicio
-En `index.html`, cada destacado es un bloque `<li class="slide">`: cambia el enlace, el `data-id`, el nombre, el número, la duración y la imagen.
-
 ## Dominio
 GitHub > Settings > Pages > Custom domain. En los DNS del dominio: cuatro registros A para `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) y un CNAME para `www` que apunte a `endikabr.github.io`. Después, marcar "Enforce HTTPS".
 
-La fuente Goldman (sustituye a Mode VF, la del manual, que es de pago) se distribuye con licencia SIL Open Font License (`assets/fonts/OFL-Goldman.txt`).
+La letra es Outfit, libre (SIL Open Font License, `assets/fonts/OFL-Outfit.txt`).

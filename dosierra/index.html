@@ -1,312 +1,218 @@
 <!DOCTYPE html>
-<html lang="eu" data-lang="eu">
+<html lang="eu" data-lang="eu" data-def="eu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dosierra: Encore Nature × Rumble Sound System</title>
-<meta name="description" content="Encore Nature eta Rumble Sound System: proposamena jai batzorde, udal eta aretoentzat. Propuesta para comisiones de fiestas, ayuntamientos y salas.">
-<meta property="og:title" content="Dosierra: Encore Nature × Rumble Sound System">
-<meta property="og:description" content="Encore Nature eta Rumble Sound System: proposamena jai batzorde, udal eta aretoentzat. Propuesta para comisiones de fiestas, ayuntamientos y salas.">
+<title>Proposamena: Encore Nature × Rumble Sound System</title>
+<meta name="description" content="Encore Nature eta Rumble Sound System: proposamena udal, jai batzorde eta aretoentzat. Propuesta para ayuntamientos, comisiones de fiestas y salas.">
+<meta property="og:title" content="Proposamena: Encore Nature × Rumble Sound System">
+<meta property="og:description" content="Encore Nature eta Rumble Sound System: proposamena udal, jai batzorde eta aretoentzat. Propuesta para ayuntamientos, comisiones de fiestas y salas.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-
-<style>
-/*
-VOICE: crudo y directo, como un cartel pegado en la pared del gaztetxe; frases cortas y concretas.
-IDEA: el isotipo, que está pensado para moverse, cambia de pose; la pared de la Office con la cinta y el line-up de todos los que han pinchado.
-PICTURE: la foto real de la pared verde a todo el ancho con la cinta, el logo debajo y las portadas de los sets que más suenan.
-COLOUR and TYPE: manual de identidad (dic 2026): blanco, negro #001A24, verde 1 #BFD100, verde 2 #EDED21 en el subrayado, verde 3 #304A3D. Goldman hasta tener la licencia web de Mode VF; Times en la letra pequeña.
-LAYOUT: barra con el logo; cabecera centrada como un cartel; el resto alineado a la izquierda con reglas gruesas; bandas negras.
-*/
-@font-face{font-family:"GoldmanLocal";src:url("../assets/fonts/Goldman-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
-:root{color-scheme:light;
-  --wall:#FFFFFF;--ink:#001A24;--soft:#304A3D;--green:#BFD100;--mark:rgba(237,237,33,.85);
-  --cut:clamp(12px,1.7vw,22px);
-  --display:"GoldmanLocal","Goldman","Arial Black",sans-serif;
-  --text:"Times New Roman",Times,"Liberation Serif",serif;
-  --pad:max(5vw,18px);--edge:calc(var(--pad) + max(0px,(100vw - 1180px) / 2))}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
-img{max-width:100%;height:auto}
-a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover{text-decoration-color:var(--green)}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-html[data-lang=eu] .es,html[data-lang=es] .eu{display:none}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h2{font-size:clamp(29px,4.4vw,48px)}
-h3{font-size:clamp(20px,2.1vw,25px)}
-p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-.band{padding:clamp(44px,6vw,88px) 0}
-.rule{border-top:3px solid var(--ink)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-mark{background:linear-gradient(to bottom,transparent 52%,var(--mark) 52%,var(--mark) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{font-size:clamp(19px,2vw,23px);line-height:1.55;max-width:34em}
-.page-head{background:var(--green);padding:clamp(40px,6vw,84px) 0 clamp(30px,4vw,52px)}
-.page-head h1{font-size:clamp(40px,7.6vw,98px);line-height:.98}
-.page-head .lead{margin-top:16px}
-
-.top{border-bottom:3px solid var(--ink)}
-.top .wrap{display:flex;align-items:center;gap:0 26px;flex-wrap:wrap;min-height:62px}
-.top .home{display:block;width:172px;padding:13px 0;color:var(--ink)}
-.top .home svg{display:block;width:100%;height:auto;fill:currentColor}
-.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
-.top nav a{text-decoration:none;font-size:17px;padding:12px 0}
-.top nav a:hover{text-decoration:underline;text-decoration-color:var(--green)}
-.top nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.lang{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:16px}
-.lang button{font:inherit;color:inherit;background:none;border:0;padding:10px 4px;cursor:pointer;min-width:44px;min-height:44px}
-.lang button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
-
-.wall{position:relative;height:clamp(200px,28vw,340px);overflow:hidden;background:var(--ink)}
-.wall img{width:100%;height:100%;object-fit:cover;display:block}
-.tape{position:absolute;left:-5%;right:-5%;bottom:16%;height:44px;background:var(--green);color:var(--ink);transform:rotate(-2deg);overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.tape .track{display:flex;width:max-content;height:100%;align-items:center;animation:tape 70s linear infinite}
-.tape span{font-family:var(--display);font-weight:700;font-size:50px;line-height:1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;padding-right:.6em}
-.tape.still .track{animation:none}
-@keyframes tape{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tape .track{animation:none}}
-
-.play{position:absolute;left:clamp(12px,1.6vw,18px);bottom:clamp(12px,1.6vw,18px);width:clamp(46px,5vw,62px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.35);display:grid;place-items:center;transition:border-color .15s ease,box-shadow .15s ease}
-.play svg{width:34%;height:auto;fill:#fff;margin-left:9%}
-.poster .play{width:clamp(56px,6vw,80px)}
-a:hover>.play,a:focus-visible>.play{border-color:var(--green);box-shadow:0 0 14px rgba(191,209,0,.7)}
-@media (prefers-reduced-motion:reduce){.play{transition:none}}
-.blocked{display:grid;place-items:center;padding:24px;color:#EDEDED;text-align:center;background:var(--ink)}
-
-.night{background:var(--ink);color:#fff;overflow:hidden}
-.night .grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.night h2,.night h3{color:#fff}
-.night p{margin-top:16px;max-width:34em}
-.night .soft{color:#C6D0CB}
-.stack{position:relative}
-.stack img{width:100%;aspect-ratio:7/10;object-fit:cover;display:block}
-.stack>img,.cover,.screen{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
-.cover:has(iframe),.screen:has(iframe){clip-path:none}
-.stack .tape{bottom:13%;left:-10%;right:-16%;height:32px;transform:rotate(-7deg)}
-.stack .tape span{font-size:34px;padding-right:.4em}
-.stack .tape span:first-child{padding-left:.4em}
-.big{display:inline-block;margin-top:12px;font-family:var(--display);font-weight:700;font-size:clamp(22px,4.1vw,46px);line-height:1.15;text-decoration-thickness:3px;text-underline-offset:8px;overflow-wrap:anywhere}
-
-.foot{background:var(--green);padding:clamp(36px,5vw,64px) 0 44px}
-.foot a:hover{text-decoration-color:currentColor;text-decoration-thickness:4px}
-.foot .ig a{font-family:var(--display);font-weight:700;font-size:clamp(27px,4.1vw,46px);line-height:1.1;text-decoration-thickness:3px;text-underline-offset:6px}
-.foot p{margin-top:10px;max-width:42em}
-.foot .small{margin-top:20px;color:var(--ink);font-size:15px}
-
-@media (max-width:900px){
-  .night .grid{grid-template-columns:minmax(0,1fr);align-items:start}
-  .stack{max-width:340px}
-}
-@media (max-width:600px){
-  .top .home{width:146px}
-  .top nav{order:3;flex-basis:100%;gap:0 20px;border-top:1px solid rgba(0,26,36,.25)}
-  .tape{height:36px}.tape span{font-size:41px}
-}
-
-.about{padding-top:clamp(20px,3vw,32px);padding-bottom:clamp(44px,6vw,80px)}
-.who .lead+.lead{margin-top:.7em}
-.lineup{text-align:center}
-.lineup ul{list-style:none;margin:clamp(26px,3.4vw,40px) 0 0;padding:0;display:grid;gap:clamp(20px,2.6vw,30px)}
-.lineup h3{font-size:clamp(30px,5.6vw,68px);line-height:1.02}
-.lineup .t2 h3{font-size:clamp(23px,3.1vw,36px)}
-.lineup p{margin-top:6px}
-.crew{margin-top:clamp(20px,3vw,30px);font-family:var(--display);font-weight:700;font-size:clamp(21px,2.8vw,35px);line-height:1.4}
-.crew small{font-family:var(--text);font-weight:400;font-size:.55em;color:var(--soft)}
-.crew .sep{color:#93A39A;padding:0 .2em}
-.next-step{margin-top:clamp(24px,3vw,34px);font-size:19px}
-
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(24px,3vw,36px);text-align:left}
-.duo figure{margin:0}
-.duo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--ink)}
-.duo figure:first-child img{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
-.duo figure:last-child img{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
-.duo figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
-@media (max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
-
-.hero{text-align:center;padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(26px,3.5vw,40px)}
-.hero h1{font-size:clamp(27px,4.9vw,62px);line-height:1.04}
-.logos{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(12px,2.4vw,28px);margin:clamp(20px,3vw,34px) auto 0;max-width:760px}
-.logos svg{display:block;width:100%;height:auto;fill:currentColor}
-.logos .enc{justify-self:end;width:100%;max-width:200px}
-.logos .rum{justify-self:start;width:100%;max-width:330px}
-.logos .x{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1}
-.hero .sub{margin:clamp(18px,2.6vw,28px) auto 0;max-width:40em;font-size:clamp(17px,1.7vw,20px)}
-.hero .go{margin:6px auto 0;max-width:44em}
-.with{margin-top:18px;max-width:42em}
-.lead{margin-top:22px}
-.plans{margin-top:30px}
-.plan{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,1.1fr);gap:8px clamp(20px,3vw,44px);padding:22px 0;border-top:3px solid var(--ink);align-items:baseline}
-.plan:last-child{border-bottom:3px solid var(--ink)}
-.plan .when{color:var(--soft)}
-.plan p{max-width:32em}
-.need{margin-top:34px;border-top:3px solid #fff;padding-top:14px}
-.need ul{margin:12px 0 0;padding:0 0 0 1.1em}
-.need li{padding:4px 0}
-.need li::marker{color:var(--green)}
-.contact p{margin-top:16px;max-width:40em}
-@media (max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}}
-
-</style>
+<link rel="stylesheet" href="../assets/guia.css">
+<script>(function(d){var l='eu',m=location.hash.match(/^#(es|eu)(-|$)/);try{l=localStorage.getItem('encore-lang')||l}catch(e){}if(m)l=m[1];d.dataset.lang=d.lang=l==='es'?'es':'eu'})(document.documentElement)</script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="home" data-in href="../index.html" aria-label="Encore Nature"><svg role="img" aria-label="Encore Nature" focusable="false" viewBox="0 0 641.0 131.1" xmlns="http://www.w3.org/2000/svg"><defs><path id="modulo-h" d="M 3.691 -3.637 C 3.568 -3.753 3.406 -3.817 3.237 -3.817 L -3.237 -3.817 C -3.406 -3.817 -3.568 -3.753 -3.691 -3.637 L -4.29 -3.075 C -4.424 -2.95 -4.499 -2.775 -4.499 -2.592 L -4.499 2.592 C -4.499 2.775 -4.424 2.95 -4.29 3.075 L -3.691 3.637 C -3.568 3.753 -3.406 3.817 -3.237 3.817 L 3.237 3.817 C 3.406 3.817 3.568 3.753 3.691 3.637 L 4.29 3.075 C 4.424 2.95 4.499 2.775 4.499 2.592 L 4.499 -2.592 C 4.499 -2.775 4.424 -2.95 4.29 -3.075 Z"/></defs><g transform="scale(0.4771)"><path d="M 294.9 6.5 C 290.5 2.3 284.6 0 278.6 0 L 45.4 0 C 39.4 0 33.5 2.3 29.1 6.5 L 7.5 26.7 C 2.7 31.2 0 37.5 0 44.1 L 0 230.7 C 0 237.3 2.7 243.6 7.5 248.1 L 29.1 268.4 C 33.5 272.5 39.4 274.8 45.4 274.8 L 278.6 274.8 C 284.6 274.8 290.5 272.5 294.9 268.4 L 316.5 248.1 C 321.3 243.6 324 237.3 324 230.7 L 324 44.1 C 324 37.5 321.3 31.2 316.5 26.7 Z"/><g stroke="var(--wall)" stroke-width="16.05"><line x1="162.0" y1="152.5" x2="162.0" y2="45.8"/><line x1="162.0" y1="152.5" x2="72.0" y2="53.4"/><line x1="162.0" y1="152.5" x2="234.0" y2="236.7"/><line x1="162.0" y1="152.5" x2="90.0" y2="229.0"/></g><g fill="var(--wall)"><use href="#modulo-h" transform="translate(162.0 152.5) scale(10)"/><use href="#modulo-h" transform="translate(162.0 45.8) scale(8)"/><use href="#modulo-h" transform="translate(72.0 53.4) scale(6)"/><use href="#modulo-h" transform="translate(234.0 236.7) scale(6)"/><use href="#modulo-h" transform="translate(90.0 229.0) scale(4)"/></g></g><path d="M 641 27.6 C 641 26.2 640.4 24.8 639.4 23.9 L 634.8 19.6 C 633.9 18.7 632.6 18.2 631.4 18.2 L 582.1 18.2 C 580.8 18.2 579.5 18.7 578.6 19.6 L 573.9 24 C 572.9 25 572.3 26.3 572.3 27.7 L 572.3 67.1 C 572.3 68.5 572.9 69.9 573.9 70.8 L 578.5 75.1 C 579.4 76 580.7 76.5 581.9 76.5 L 631.4 76.5 C 632.6 76.5 633.9 76 634.8 75.1 L 639.4 70.8 C 640.4 69.9 641 68.5 641 67.1 L 641 59.6 C 641 58.2 639.9 57.1 638.5 57.1 L 628.3 57.1 C 626.9 57.1 625.7 58.2 625.7 59.6 L 625.7 62.2 L 595 62.2 L 641 37.6 Z M 587.6 32.5 L 623.9 32.5 L 587.6 51.4 ZM 250.9 19.6 C 249.9 18.7 248.7 18.2 247.4 18.2 L 198.1 18.2 C 196.8 18.2 195.6 18.7 194.7 19.6 L 190 24 C 189 25 188.4 26.3 188.4 27.7 L 188.4 67.1 C 188.4 68.5 189 69.9 190 70.8 L 194.5 75.1 C 195.5 76 196.7 76.5 198 76.5 L 247.4 76.5 C 248.7 76.5 249.9 76 250.9 75.1 L 255.5 70.8 C 256.5 69.9 257.1 68.5 257.1 67.1 L 257.1 59.6 C 257.1 58.2 255.9 57.1 254.5 57.1 L 244.3 57.1 C 242.9 57.1 241.8 58.2 241.8 59.6 L 241.8 62.2 L 211.1 62.2 L 254.4 39.1 C 256 38.2 257.1 36.5 257.1 34.6 L 257.1 27.6 C 257.1 26.2 256.5 24.8 255.5 23.9 Z M 203.6 32.5 L 239.9 32.5 L 203.6 51.4 ZM 330.9 19.6 C 330 18.7 328.7 18.2 327.4 18.2 L 293.2 18.2 C 291.9 18.2 290.6 18.7 289.7 19.6 L 283.6 25.4 L 283.6 20.7 C 283.6 19.3 282.5 18.2 281.1 18.2 L 270.9 18.2 C 269.5 18.2 268.4 19.3 268.4 20.7 L 268.4 73.9 C 268.4 75.3 269.5 76.5 270.9 76.5 L 281.1 76.5 C 282.5 76.5 283.6 75.3 283.6 73.9 L 283.6 32.5 L 321.8 32.5 L 321.8 73.9 C 321.8 75.3 322.9 76.5 324.3 76.5 L 334.5 76.5 C 335.9 76.5 337.1 75.3 337.1 73.9 L 337.1 27.6 C 337.1 26.2 336.5 24.8 335.5 23.9 ZM 412.3 19.6 C 411.4 18.7 410.2 18.2 408.9 18.2 L 359.5 18.2 C 358.2 18.2 356.9 18.7 356 19.6 L 351.4 23.9 C 350.4 24.8 349.8 26.2 349.8 27.6 L 349.8 67.1 C 349.8 68.5 350.4 69.9 351.4 70.8 L 356 75.1 C 356.9 76 358.2 76.5 359.5 76.5 L 408.9 76.5 C 410.2 76.5 411.4 76 412.3 75.1 L 416.9 70.8 C 417.9 69.9 418.5 68.5 418.5 67.1 L 418.5 59.6 C 418.5 58.2 417.4 57.1 416 57.1 L 405.8 57.1 C 404.4 57.1 403.2 58.2 403.2 59.6 L 403.2 62.2 L 365.1 62.2 L 365.1 32.5 L 403.2 32.5 L 403.2 35.1 C 403.2 36.5 404.4 37.6 405.8 37.6 L 416 37.6 C 417.4 37.6 418.5 36.5 418.5 35.1 L 418.5 27.6 C 418.5 26.2 417.9 24.8 416.9 23.9 ZM 492.7 19.6 C 491.8 18.7 490.5 18.2 489.2 18.2 L 439.8 18.2 C 438.5 18.2 437.3 18.7 436.4 19.6 L 431.8 23.9 C 430.8 24.8 430.2 26.2 430.2 27.6 L 430.2 67.1 C 430.2 68.5 430.8 69.9 431.8 70.8 L 436.4 75.1 C 437.3 76 438.5 76.5 439.8 76.5 L 489.2 76.5 C 490.5 76.5 491.8 76 492.7 75.1 L 497.3 70.8 C 498.3 69.9 498.9 68.5 498.9 67.1 L 498.9 27.6 C 498.9 26.2 498.3 24.8 497.3 23.9 Z M 483.6 62.2 L 445.4 62.2 L 445.4 32.5 L 483.6 32.5 ZM 557.3 19.6 C 556.4 18.7 555.1 18.2 553.9 18.2 L 536.8 18.2 C 535.5 18.2 534.2 18.7 533.3 19.6 L 527.2 25.4 L 527.2 20.7 C 527.2 19.3 526.1 18.2 524.7 18.2 L 514.5 18.2 C 513.1 18.2 512 19.3 512 20.7 L 512 73.9 C 512 75.3 513.1 76.5 514.5 76.5 L 524.7 76.5 C 526.1 76.5 527.2 75.3 527.2 73.9 L 527.2 32.5 L 548.2 32.5 L 548.2 36.3 C 548.2 37.7 549.4 38.8 550.8 38.8 L 561 38.8 C 562.4 38.8 563.5 37.7 563.5 36.3 L 563.5 27.6 C 563.5 26.2 562.9 24.8 561.9 23.9 ZM 209.9 99.4 L 210.6 99.4 C 220.7 99.4 223.9 102.4 223.9 107.7 L 223.9 127.8 C 223.9 129.5 224 130.4 220.9 130.4 C 217.9 130.4 217.9 129.5 217.9 127.8 L 217.9 109.7 C 217.9 104.7 214.9 103.2 209.4 103.2 C 209.4 103.2 203.9 103 195.9 104.5 C 195.3 104.7 194.4 104.8 194.4 106.3 L 194.4 127.8 C 194.4 129.5 194.5 130.4 191.4 130.4 C 188.4 130.4 188.4 129.5 188.4 127.8 L 188.4 105.2 C 188.4 103.4 188.7 102.2 192.6 101.3 C 196.8 100.3 204.6 99.4 209.9 99.4M 250.8 131.1 C 236.2 131.1 233.9 128.2 233.9 121.2 C 233.9 113.1 241 112.8 250.6 112.8 L 262.2 112.8 C 262.8 112.8 263.7 112.6 263.7 111.1 L 263.7 109.7 C 263.7 104.7 262 103.5 253.8 103.5 C 247.4 103.5 241.3 104.1 240.1 104.3 C 238.5 104.4 237.8 104.7 237.8 102.6 C 237.8 100.8 238.1 100.4 239.7 100.2 C 240.8 100 246.7 99.4 254.1 99.4 C 257.6 99.4 262.6 99.7 265.9 101 C 269.6 102.6 269.8 105.5 269.8 108.5 L 269.8 125.9 C 269.8 127.7 269.5 129 265.6 129.8 C 260.9 130.8 255.3 131.1 250.8 131.1 M 263.7 118.4 C 263.7 117.4 263.4 116.7 262.2 116.7 L 250.6 116.7 C 243.4 116.7 240.3 117.3 240.3 121.4 C 240.3 126.4 242.5 127.4 251.4 127.4 C 256.2 127.4 261.3 126.8 262.2 126.5 C 262.9 126.4 263.7 126.3 263.7 124.6 ZM 300.3 100.1 C 302.2 100.1 302.4 100.5 302.4 102 C 302.4 103.6 302.2 104 300.3 104 L 289.6 104 C 288.6 104 287.9 104.3 287.9 105.7 L 287.9 122.4 C 287.9 127.1 291.7 127.1 295.1 127.1 C 297 127.1 299.7 126.8 301 126.6 C 302.7 126.4 303.4 126.1 303.4 128.1 C 303.4 129.9 303 130.2 301.5 130.4 C 299.7 130.7 296.9 131 293.6 131 C 284.8 131 281.9 128.3 281.9 122.7 L 281.9 92.7 C 281.9 91 281.9 90.1 284.9 90.1 C 288 90.1 287.9 91 287.9 92.7 L 287.9 98.4 C 287.9 99.8 288.6 100.1 289.6 100.1 ZM 311.1 102.7 C 311.1 101 311.1 100.1 314.2 100.1 C 317.3 100.1 317.2 101 317.2 102.7 L 317.2 119.1 C 317.2 125.5 320.5 127.4 328.8 127.4 C 338.9 127.4 340.5 124.1 340.5 119 L 340.5 101.7 C 340.5 100.7 341 100.1 343.1 100.1 C 345.4 100.1 345.8 100.7 345.8 102.2 L 345.8 119.1 C 345.8 124.9 344.7 131.1 328.7 131.1 C 314.5 131.1 311.1 126.3 311.1 119.1 ZM 357.5 105.1 C 357.5 103.4 357.8 102.1 361.7 101.2 C 365.7 100.3 372.4 99.4 377.6 99.4 C 379.4 99.4 379.7 99.7 379.7 101.5 C 379.7 103 379.7 103.7 377.8 103.7 C 375.9 103.7 370.9 103.7 365 104.9 C 364.4 105 363.5 105.2 363.5 106.7 L 363.5 127.8 C 363.5 129.5 363.6 130.4 360.5 130.4 C 357.5 130.4 357.5 129.5 357.5 127.8 ZM 415.9 117.1 L 390.8 117.1 C 390 117.1 389.3 117.3 389.3 118.7 C 389.3 126.8 396.9 127 404.2 127 C 408.9 127 414.9 126.1 414.9 126.1 C 416.6 125.9 417.3 125.8 417.3 127.8 C 417.3 129.6 416.9 129.9 415.3 130.2 C 415.3 130.2 410.5 131.1 404.3 131.1 C 388 131.1 382.9 127.4 382.9 115.3 C 382.9 105.1 385.6 99.4 401.6 99.4 C 416.5 99.4 420.1 104.4 420.1 113.4 C 420.1 115.2 419.8 117.1 415.9 117.1 M 401.6 103.1 C 392.1 103.1 389.3 104.7 389.3 112 C 389.3 112.9 390.1 113.2 391 113.2 L 412.1 113.2 C 413 113.2 413.8 112.9 413.8 112 C 413.8 104.7 410.7 103.1 401.6 103.1"/></svg></a>
+  <header class="cab">
+    <a class="logo" data-in href="../index.html"><svg role="img" aria-label="Encore Nature" focusable="false" viewBox="0 0 641.0 131.1" xmlns="http://www.w3.org/2000/svg"><defs><path id="modulo-h" d="M 3.691 -3.637 C 3.568 -3.753 3.406 -3.817 3.237 -3.817 L -3.237 -3.817 C -3.406 -3.817 -3.568 -3.753 -3.691 -3.637 L -4.29 -3.075 C -4.424 -2.95 -4.499 -2.775 -4.499 -2.592 L -4.499 2.592 C -4.499 2.775 -4.424 2.95 -4.29 3.075 L -3.691 3.637 C -3.568 3.753 -3.406 3.817 -3.237 3.817 L 3.237 3.817 C 3.406 3.817 3.568 3.753 3.691 3.637 L 4.29 3.075 C 4.424 2.95 4.499 2.775 4.499 2.592 L 4.499 -2.592 C 4.499 -2.775 4.424 -2.95 4.29 -3.075 Z"/></defs><g transform="scale(0.4771)"><path d="M 294.9 6.5 C 290.5 2.3 284.6 0 278.6 0 L 45.4 0 C 39.4 0 33.5 2.3 29.1 6.5 L 7.5 26.7 C 2.7 31.2 0 37.5 0 44.1 L 0 230.7 C 0 237.3 2.7 243.6 7.5 248.1 L 29.1 268.4 C 33.5 272.5 39.4 274.8 45.4 274.8 L 278.6 274.8 C 284.6 274.8 290.5 272.5 294.9 268.4 L 316.5 248.1 C 321.3 243.6 324 237.3 324 230.7 L 324 44.1 C 324 37.5 321.3 31.2 316.5 26.7 Z"/><g stroke="var(--wall)" stroke-width="16.05"><line x1="162.0" y1="152.5" x2="162.0" y2="45.8"/><line x1="162.0" y1="152.5" x2="72.0" y2="53.4"/><line x1="162.0" y1="152.5" x2="234.0" y2="236.7"/><line x1="162.0" y1="152.5" x2="90.0" y2="229.0"/></g><g fill="var(--wall)"><use href="#modulo-h" transform="translate(162.0 152.5) scale(10)"/><use href="#modulo-h" transform="translate(162.0 45.8) scale(8)"/><use href="#modulo-h" transform="translate(72.0 53.4) scale(6)"/><use href="#modulo-h" transform="translate(234.0 236.7) scale(6)"/><use href="#modulo-h" transform="translate(90.0 229.0) scale(4)"/></g></g><path d="M 641 27.6 C 641 26.2 640.4 24.8 639.4 23.9 L 634.8 19.6 C 633.9 18.7 632.6 18.2 631.4 18.2 L 582.1 18.2 C 580.8 18.2 579.5 18.7 578.6 19.6 L 573.9 24 C 572.9 25 572.3 26.3 572.3 27.7 L 572.3 67.1 C 572.3 68.5 572.9 69.9 573.9 70.8 L 578.5 75.1 C 579.4 76 580.7 76.5 581.9 76.5 L 631.4 76.5 C 632.6 76.5 633.9 76 634.8 75.1 L 639.4 70.8 C 640.4 69.9 641 68.5 641 67.1 L 641 59.6 C 641 58.2 639.9 57.1 638.5 57.1 L 628.3 57.1 C 626.9 57.1 625.7 58.2 625.7 59.6 L 625.7 62.2 L 595 62.2 L 641 37.6 Z M 587.6 32.5 L 623.9 32.5 L 587.6 51.4 ZM 250.9 19.6 C 249.9 18.7 248.7 18.2 247.4 18.2 L 198.1 18.2 C 196.8 18.2 195.6 18.7 194.7 19.6 L 190 24 C 189 25 188.4 26.3 188.4 27.7 L 188.4 67.1 C 188.4 68.5 189 69.9 190 70.8 L 194.5 75.1 C 195.5 76 196.7 76.5 198 76.5 L 247.4 76.5 C 248.7 76.5 249.9 76 250.9 75.1 L 255.5 70.8 C 256.5 69.9 257.1 68.5 257.1 67.1 L 257.1 59.6 C 257.1 58.2 255.9 57.1 254.5 57.1 L 244.3 57.1 C 242.9 57.1 241.8 58.2 241.8 59.6 L 241.8 62.2 L 211.1 62.2 L 254.4 39.1 C 256 38.2 257.1 36.5 257.1 34.6 L 257.1 27.6 C 257.1 26.2 256.5 24.8 255.5 23.9 Z M 203.6 32.5 L 239.9 32.5 L 203.6 51.4 ZM 330.9 19.6 C 330 18.7 328.7 18.2 327.4 18.2 L 293.2 18.2 C 291.9 18.2 290.6 18.7 289.7 19.6 L 283.6 25.4 L 283.6 20.7 C 283.6 19.3 282.5 18.2 281.1 18.2 L 270.9 18.2 C 269.5 18.2 268.4 19.3 268.4 20.7 L 268.4 73.9 C 268.4 75.3 269.5 76.5 270.9 76.5 L 281.1 76.5 C 282.5 76.5 283.6 75.3 283.6 73.9 L 283.6 32.5 L 321.8 32.5 L 321.8 73.9 C 321.8 75.3 322.9 76.5 324.3 76.5 L 334.5 76.5 C 335.9 76.5 337.1 75.3 337.1 73.9 L 337.1 27.6 C 337.1 26.2 336.5 24.8 335.5 23.9 ZM 412.3 19.6 C 411.4 18.7 410.2 18.2 408.9 18.2 L 359.5 18.2 C 358.2 18.2 356.9 18.7 356 19.6 L 351.4 23.9 C 350.4 24.8 349.8 26.2 349.8 27.6 L 349.8 67.1 C 349.8 68.5 350.4 69.9 351.4 70.8 L 356 75.1 C 356.9 76 358.2 76.5 359.5 76.5 L 408.9 76.5 C 410.2 76.5 411.4 76 412.3 75.1 L 416.9 70.8 C 417.9 69.9 418.5 68.5 418.5 67.1 L 418.5 59.6 C 418.5 58.2 417.4 57.1 416 57.1 L 405.8 57.1 C 404.4 57.1 403.2 58.2 403.2 59.6 L 403.2 62.2 L 365.1 62.2 L 365.1 32.5 L 403.2 32.5 L 403.2 35.1 C 403.2 36.5 404.4 37.6 405.8 37.6 L 416 37.6 C 417.4 37.6 418.5 36.5 418.5 35.1 L 418.5 27.6 C 418.5 26.2 417.9 24.8 416.9 23.9 ZM 492.7 19.6 C 491.8 18.7 490.5 18.2 489.2 18.2 L 439.8 18.2 C 438.5 18.2 437.3 18.7 436.4 19.6 L 431.8 23.9 C 430.8 24.8 430.2 26.2 430.2 27.6 L 430.2 67.1 C 430.2 68.5 430.8 69.9 431.8 70.8 L 436.4 75.1 C 437.3 76 438.5 76.5 439.8 76.5 L 489.2 76.5 C 490.5 76.5 491.8 76 492.7 75.1 L 497.3 70.8 C 498.3 69.9 498.9 68.5 498.9 67.1 L 498.9 27.6 C 498.9 26.2 498.3 24.8 497.3 23.9 Z M 483.6 62.2 L 445.4 62.2 L 445.4 32.5 L 483.6 32.5 ZM 557.3 19.6 C 556.4 18.7 555.1 18.2 553.9 18.2 L 536.8 18.2 C 535.5 18.2 534.2 18.7 533.3 19.6 L 527.2 25.4 L 527.2 20.7 C 527.2 19.3 526.1 18.2 524.7 18.2 L 514.5 18.2 C 513.1 18.2 512 19.3 512 20.7 L 512 73.9 C 512 75.3 513.1 76.5 514.5 76.5 L 524.7 76.5 C 526.1 76.5 527.2 75.3 527.2 73.9 L 527.2 32.5 L 548.2 32.5 L 548.2 36.3 C 548.2 37.7 549.4 38.8 550.8 38.8 L 561 38.8 C 562.4 38.8 563.5 37.7 563.5 36.3 L 563.5 27.6 C 563.5 26.2 562.9 24.8 561.9 23.9 ZM 209.9 99.4 L 210.6 99.4 C 220.7 99.4 223.9 102.4 223.9 107.7 L 223.9 127.8 C 223.9 129.5 224 130.4 220.9 130.4 C 217.9 130.4 217.9 129.5 217.9 127.8 L 217.9 109.7 C 217.9 104.7 214.9 103.2 209.4 103.2 C 209.4 103.2 203.9 103 195.9 104.5 C 195.3 104.7 194.4 104.8 194.4 106.3 L 194.4 127.8 C 194.4 129.5 194.5 130.4 191.4 130.4 C 188.4 130.4 188.4 129.5 188.4 127.8 L 188.4 105.2 C 188.4 103.4 188.7 102.2 192.6 101.3 C 196.8 100.3 204.6 99.4 209.9 99.4M 250.8 131.1 C 236.2 131.1 233.9 128.2 233.9 121.2 C 233.9 113.1 241 112.8 250.6 112.8 L 262.2 112.8 C 262.8 112.8 263.7 112.6 263.7 111.1 L 263.7 109.7 C 263.7 104.7 262 103.5 253.8 103.5 C 247.4 103.5 241.3 104.1 240.1 104.3 C 238.5 104.4 237.8 104.7 237.8 102.6 C 237.8 100.8 238.1 100.4 239.7 100.2 C 240.8 100 246.7 99.4 254.1 99.4 C 257.6 99.4 262.6 99.7 265.9 101 C 269.6 102.6 269.8 105.5 269.8 108.5 L 269.8 125.9 C 269.8 127.7 269.5 129 265.6 129.8 C 260.9 130.8 255.3 131.1 250.8 131.1 M 263.7 118.4 C 263.7 117.4 263.4 116.7 262.2 116.7 L 250.6 116.7 C 243.4 116.7 240.3 117.3 240.3 121.4 C 240.3 126.4 242.5 127.4 251.4 127.4 C 256.2 127.4 261.3 126.8 262.2 126.5 C 262.9 126.4 263.7 126.3 263.7 124.6 ZM 300.3 100.1 C 302.2 100.1 302.4 100.5 302.4 102 C 302.4 103.6 302.2 104 300.3 104 L 289.6 104 C 288.6 104 287.9 104.3 287.9 105.7 L 287.9 122.4 C 287.9 127.1 291.7 127.1 295.1 127.1 C 297 127.1 299.7 126.8 301 126.6 C 302.7 126.4 303.4 126.1 303.4 128.1 C 303.4 129.9 303 130.2 301.5 130.4 C 299.7 130.7 296.9 131 293.6 131 C 284.8 131 281.9 128.3 281.9 122.7 L 281.9 92.7 C 281.9 91 281.9 90.1 284.9 90.1 C 288 90.1 287.9 91 287.9 92.7 L 287.9 98.4 C 287.9 99.8 288.6 100.1 289.6 100.1 ZM 311.1 102.7 C 311.1 101 311.1 100.1 314.2 100.1 C 317.3 100.1 317.2 101 317.2 102.7 L 317.2 119.1 C 317.2 125.5 320.5 127.4 328.8 127.4 C 338.9 127.4 340.5 124.1 340.5 119 L 340.5 101.7 C 340.5 100.7 341 100.1 343.1 100.1 C 345.4 100.1 345.8 100.7 345.8 102.2 L 345.8 119.1 C 345.8 124.9 344.7 131.1 328.7 131.1 C 314.5 131.1 311.1 126.3 311.1 119.1 ZM 357.5 105.1 C 357.5 103.4 357.8 102.1 361.7 101.2 C 365.7 100.3 372.4 99.4 377.6 99.4 C 379.4 99.4 379.7 99.7 379.7 101.5 C 379.7 103 379.7 103.7 377.8 103.7 C 375.9 103.7 370.9 103.7 365 104.9 C 364.4 105 363.5 105.2 363.5 106.7 L 363.5 127.8 C 363.5 129.5 363.6 130.4 360.5 130.4 C 357.5 130.4 357.5 129.5 357.5 127.8 ZM 415.9 117.1 L 390.8 117.1 C 390 117.1 389.3 117.3 389.3 118.7 C 389.3 126.8 396.9 127 404.2 127 C 408.9 127 414.9 126.1 414.9 126.1 C 416.6 125.9 417.3 125.8 417.3 127.8 C 417.3 129.6 416.9 129.9 415.3 130.2 C 415.3 130.2 410.5 131.1 404.3 131.1 C 388 131.1 382.9 127.4 382.9 115.3 C 382.9 105.1 385.6 99.4 401.6 99.4 C 416.5 99.4 420.1 104.4 420.1 113.4 C 420.1 115.2 419.8 117.1 415.9 117.1 M 401.6 103.1 C 392.1 103.1 389.3 104.7 389.3 112 C 389.3 112.9 390.1 113.2 391 113.2 L 412.1 113.2 C 413 113.2 413.8 112.9 413.8 112 C 413.8 104.7 410.7 103.1 401.6 103.1"/></svg></a>
     <nav aria-label="Orriak / Páginas">
-      <a data-in href="../office-sets/index.html"><span class="eu" lang="eu">Office Sets</span><span class="es" lang="es">Office Sets</span></a>
-      <a data-in href="../nor-gara/index.html"><span class="eu" lang="eu">Nor gara</span><span class="es" lang="es">Quiénes somos</span></a>
-      <a data-in href="../dosierra/index.html" aria-current="page"><span class="eu" lang="eu">Dosierra</span><span class="es" lang="es">Dosier</span></a>
+      <a data-in href="../index.html#index">Index</a>
+      <a data-in href="../office-sets/index.html">Office Sets</a>
+      <a data-in href="../dosierra/index.html" aria-current="page"><span class="eu" lang="eu">Proposamena</span><span class="es" lang="es">Propuesta</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Hizkuntza / Idioma">
-      <button type="button" id="btn-eu" lang="eu" aria-pressed="true">Euskaraz</button>
+    <div class="idioma" role="group" aria-label="Hizkuntza / Idioma">
+      <button type="button" data-pon="eu" lang="eu" aria-pressed="true"><span class="largo">Euskara</span><span class="corto">EU</span></button>
       <span aria-hidden="true">/</span>
-      <button type="button" id="btn-es" lang="es" aria-pressed="false">Castellano</button>
+      <button type="button" data-pon="es" lang="es" aria-pressed="false"><span class="largo">Castellano</span><span class="corto">ES</span></button>
     </div>
-  </div>
-</header>
-
+  </header>
 <main>
-  <section class="hero wrap" aria-labelledby="titulua">
-    <h1 id="titulua">Encore Nature × Rumble Sound System</h1>
-    <div class="logos">
+  <section class="hoja indice prop">
+    <div class="tx">
+      <h1 class="big"><span class="eu" lang="eu">PROPOSAMENA</span><span class="es" lang="es">PROPUESTA</span></h1>
+      <p class="sub"><span class="eu" lang="eu">Udal, jai batzorde eta aretoentzat.</span><span class="es" lang="es">Para ayuntamientos, comisiones de fiestas y salas.</span></p>
+      <div class="cols">
+        <div>
+        <div class="cap">
+          <h2><a href="#nor"><span class="eu" lang="eu">NOR GARA</span><span class="es" lang="es">QUIÉNES SOMOS</span></a></h2>
+          <ul>
+          <li><a href="#nor">Encore Nature</a></li>
+          <li><a href="#nor">Rumble Sound System</a></li>
+          </ul>
+        </div>
+        <div class="cap">
+          <h2><a href="#proposamenak"><span class="eu" lang="eu">ZER PROPOSATZEN DUGU</span><span class="es" lang="es">QUÉ PROPONEMOS</span></a></h2>
+          <ul>
+          <li><a href="#proposamenak"><span class="eu" lang="eu">Arratsalde elektronikoa espazio publikoan</span><span class="es" lang="es">Tarde electrónica en espacio público</span></a></li>
+          <li><a href="#proposamenak"><span class="eu" lang="eu">Elektronika agertokia</span><span class="es" lang="es">Escenario de electrónica</span></a></li>
+          <li><a href="#proposamenak"><span class="eu" lang="eu">Klub gaua</span><span class="es" lang="es">Noche de club</span></a></li>
+          </ul>
+        </div>
+        <div class="cap">
+          <h2><a href="#festa"><span class="eu" lang="eu">FESTA BAT BAINO GEHIAGO</span><span class="es" lang="es">MÁS QUE UNA FIESTA</span></a></h2>
+          <ul>
+          <li><a href="#festa"><span class="eu" lang="eu">Merkatu sortzailea</span><span class="es" lang="es">Mercado creativo</span></a></li>
+          <li><a href="#festa">Graffesta</a></li>
+          <li><a href="#festa"><span class="eu" lang="eu">Mahai-inguruak</span><span class="es" lang="es">Mesas redondas</span></a></li>
+          <li><a href="#festa"><span class="eu" lang="eu">DJ berriak</span><span class="es" lang="es">DJs emergentes</span></a></li>
+          </ul>
+        </div>
+        </div>
+        <div>
+        <div class="cap">
+          <h2><a href="#jartzen"><span class="eu" lang="eu">ZER JARTZEN DUGU</span><span class="es" lang="es">QUÉ PONEMOS</span></a></h2>
+          <ul>
+          <li><a href="#jartzen"><span class="eu" lang="eu">DJak</span><span class="es" lang="es">DJs</span></a></li>
+          <li><a href="#jartzen"><span class="eu" lang="eu">Soinu propioa</span><span class="es" lang="es">Sonido propio</span></a></li>
+          <li><a href="#jartzen"><span class="eu" lang="eu">Muntaketa</span><span class="es" lang="es">Montaje</span></a></li>
+          </ul>
+        </div>
+        <div class="cap">
+          <h2><a href="#beharrak"><span class="eu" lang="eu">ZER BEHAR DUGU</span><span class="es" lang="es">QUÉ NECESITAMOS</span></a></h2>
+          <ul>
+          <li><a href="#beharrak"><span class="eu" lang="eu">Gunea eta data</span><span class="es" lang="es">Espacio y fecha</span></a></li>
+          <li><a href="#beharrak"><span class="eu" lang="eu">Korrontea</span><span class="es" lang="es">Corriente</span></a></li>
+          </ul>
+        </div>
+        <div class="cap">
+          <h2><span id="pdf"><span class="eu" lang="eu">DOSIERRA PDFAN</span><span class="es" lang="es">DOSIER EN PDF</span></span></h2>
+          <ul>
+          <li><a href="../dosier/Encore_x_Rumble_dosier_euskara.pdf"><span class="eu" lang="eu">Euskaraz</span><span class="es" lang="es">Euskera</span></a></li>
+          <li><a href="../dosier/Encore_x_Rumble_dosier_castellano.pdf"><span class="eu" lang="eu">Gaztelaniaz</span><span class="es" lang="es">Castellano</span></a></li>
+          <li><a href="../dosier/Encore_x_Rumble_dosier_elebiduna_bilingue.pdf"><span class="eu" lang="eu">Bi hizkuntzetan</span><span class="es" lang="es">Bilingüe</span></a></li>
+          </ul>
+        </div>
+        <div class="cap">
+          <h2><a href="#harremana"><span class="eu" lang="eu">HARREMANA</span><span class="es" lang="es">CONTACTO</span></a></h2>
+          <ul>
+          <li><a href="mailto:endikabr@gmail.com">endikabr@gmail.com</a></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
       <div class="enc"><svg role="img" aria-label="Encore Nature" focusable="false" viewBox="0 0 804 739" xmlns="http://www.w3.org/2000/svg"><path d="M 660.6 45.3 L 624 11 C 616.5 3.9 606.6 0 596.3 0 L 201.3 0 C 191 0 181.1 3.9 173.7 11 L 137.1 45.3 C 128.9 52.9 124.3 63.6 124.3 74.8 L 124.3 391 C 124.3 402.2 128.9 412.8 137.1 420.5 L 173.7 454.8 C 181.1 461.8 191 465.7 201.3 465.7 L 596.3 465.7 C 606.6 465.7 616.5 461.8 624 454.8 L 660.6 420.5 C 668.7 412.8 673.4 402.2 673.4 391 L 673.4 74.8 C 673.4 63.6 668.7 52.9 660.6 45.3 M 566.6 142.8 C 566.6 144.6 565.8 146.4 564.5 147.7 L 558.4 153.4 C 557.1 154.6 555.5 155.2 553.8 155.2 L 496.1 155.2 L 474.7 173.4 C 474.9 174.4 475.1 175.3 475.1 176.3 L 475.1 264.1 C 475.1 265 475 265.8 474.8 266.6 L 496.1 284.6 L 553.8 284.6 C 555.5 284.6 557.1 285.3 558.4 286.4 L 564.5 292.2 C 565.8 293.4 566.6 295.2 566.6 297.1 L 566.6 349.8 C 566.6 351.6 565.8 353.4 564.5 354.7 L 558.4 360.4 C 557.1 361.6 555.5 362.2 553.8 362.2 L 487.9 362.2 C 486.2 362.2 484.6 361.6 483.3 360.4 L 477.2 354.7 C 475.9 353.4 475.1 351.6 475.1 349.8 L 475.1 302.4 L 454.4 284.9 C 454.2 284.9 453.9 284.9 453.7 284.9 L 344 284.9 C 343.8 284.9 343.5 284.9 343.3 284.9 L 322.6 302.4 L 322.6 371.5 C 322.6 373.9 321.6 376.3 319.8 378 L 311.6 385.6 C 310 387.2 307.8 388.1 305.5 388.1 L 217.7 388.1 C 215.5 388.1 213.3 387.2 211.6 385.6 L 203.5 378 C 201.7 376.3 200.6 373.9 200.6 371.5 L 200.6 301.2 C 200.6 298.7 201.7 296.4 203.5 294.7 L 211.6 287.1 C 213.3 285.5 215.5 284.6 217.7 284.6 L 301.6 284.6 L 322.9 266.6 C 322.7 265.8 322.6 265 322.6 264.1 L 322.6 176.3 C 322.6 175.3 322.7 174.4 323 173.4 L 301.6 155.2 L 270.1 155.2 C 269 155.2 267.9 154.8 267.1 154 L 263 150.2 C 262.1 149.4 261.6 148.2 261.6 146.9 L 261.6 111.8 C 261.6 110.6 262.1 109.4 263 108.5 L 267.1 104.7 C 267.9 103.9 269 103.5 270.1 103.5 L 314 103.5 C 315.2 103.5 316.3 103.9 317.1 104.7 L 321.2 108.5 C 322.1 109.4 322.6 110.6 322.6 111.8 L 322.6 137.4 L 344 155.6 C 344 155.6 344 155.6 344 155.6 L 453.7 155.6 C 453.7 155.6 453.7 155.6 453.7 155.6 L 475.1 137.4 L 475.1 90.1 C 475.1 88.2 475.9 86.4 477.2 85.2 L 483.3 79.5 C 484.6 78.3 486.2 77.6 487.9 77.6 L 553.8 77.6 C 555.5 77.6 557.1 78.3 558.4 79.5 L 564.5 85.2 C 565.8 86.4 566.6 88.2 566.6 90.1 Z"/><path d="M 803.7 560 C 803.7 557.5 802.7 555.1 800.9 553.4 L 792.8 545.8 C 791.1 544.2 788.9 543.4 786.6 543.4 L 699.1 543.4 C 696.8 543.4 694.6 544.2 692.9 545.8 L 684.6 553.6 C 682.8 555.3 681.8 557.7 681.8 560.2 L 681.8 630.2 C 681.8 632.7 682.8 635.1 684.6 636.8 L 692.7 644.4 C 694.4 645.9 696.6 646.8 698.9 646.8 L 786.6 646.8 C 788.9 646.8 791.1 645.9 792.8 644.4 L 800.9 636.8 C 802.7 635.1 803.7 632.7 803.7 630.2 L 803.7 616.8 C 803.7 614.3 801.7 612.3 799.2 612.3 L 781.1 612.3 C 778.6 612.3 776.6 614.3 776.6 616.8 L 776.6 621.4 L 722.1 621.4 L 803.7 577.8 Z M 708.9 568.8 L 773.3 568.8 L 708.9 602.2 ZM 111 545.8 C 109.3 544.2 107.1 543.4 104.9 543.4 L 17.3 543.4 C 15 543.4 12.8 544.2 11.2 545.8 L 2.8 553.6 C 1 555.3 0 557.7 0 560.2 L 0 630.2 C 0 632.7 1 635.1 2.8 636.8 L 11 644.4 C 12.6 645.9 14.8 646.8 17.1 646.8 L 104.9 646.8 C 107.1 646.8 109.3 645.9 111 644.4 L 119.1 636.8 C 120.9 635.1 122 632.7 122 630.2 L 122 616.8 C 122 614.3 119.9 612.3 117.5 612.3 L 99.3 612.3 C 96.9 612.3 94.9 614.3 94.9 616.8 L 94.9 621.4 L 40.4 621.4 L 117.2 580.4 C 120.1 578.8 122 575.8 122 572.5 L 122 560 C 122 557.5 120.9 555.1 119.1 553.4 Z M 27.1 568.8 L 91.5 568.8 L 27.1 602.2 ZM 253.1 545.8 C 251.4 544.2 249.2 543.4 246.9 543.4 L 186.1 543.4 C 183.8 543.4 181.6 544.3 179.9 545.9 L 169.2 556.2 L 169.2 547.8 C 169.2 545.4 167.2 543.4 164.7 543.4 L 146.6 543.4 C 144.1 543.4 142.1 545.4 142.1 547.8 L 142.1 642.3 C 142.1 644.8 144.1 646.8 146.6 646.8 L 164.7 646.8 C 167.2 646.8 169.2 644.8 169.2 642.3 L 169.2 568.8 L 236.9 568.8 L 236.9 642.3 C 236.9 644.8 238.9 646.8 241.4 646.8 L 259.5 646.8 C 262 646.8 264 644.8 264 642.3 L 264 560 C 264 557.5 263 555.1 261.2 553.4 ZM 397.7 545.8 C 396 544.2 393.8 543.4 391.5 543.4 L 303.8 543.4 C 301.5 543.4 299.3 544.2 297.6 545.8 L 289.5 553.4 C 287.7 555.1 286.7 557.5 286.7 560 L 286.7 630.2 C 286.7 632.7 287.7 635.1 289.5 636.8 L 297.6 644.4 C 299.3 645.9 301.5 646.8 303.8 646.8 L 391.5 646.8 C 393.8 646.8 396 645.9 397.7 644.4 L 405.8 636.8 C 407.6 635.1 408.6 632.7 408.6 630.2 L 408.6 616.8 C 408.6 614.3 406.6 612.3 404.1 612.3 L 386 612.3 C 383.5 612.3 381.5 614.3 381.5 616.8 L 381.5 621.4 L 313.8 621.4 L 313.8 568.8 L 381.5 568.8 L 381.5 573.3 C 381.5 575.8 383.5 577.8 386 577.8 L 404.1 577.8 C 406.6 577.8 408.6 575.8 408.6 573.3 L 408.6 560 C 408.6 557.5 407.6 555.1 405.8 553.4 ZM 540.4 545.8 C 538.7 544.2 536.5 543.4 534.2 543.4 L 446.5 543.4 C 444.2 543.4 442 544.2 440.3 545.8 L 432.2 553.4 C 430.4 555.1 429.4 557.5 429.4 560 L 429.4 630.2 C 429.4 632.7 430.4 635.1 432.2 636.8 L 440.3 644.4 C 442 645.9 444.2 646.8 446.5 646.8 L 534.2 646.8 C 536.5 646.8 538.7 645.9 540.4 644.4 L 548.5 636.8 C 550.3 635.1 551.3 632.7 551.3 630.2 L 551.3 560 C 551.3 557.5 550.3 555.1 548.5 553.4 Z M 524.2 621.4 L 456.5 621.4 L 456.5 568.8 L 524.2 568.8 ZM 655.1 545.8 C 653.5 544.2 651.3 543.4 649 543.4 L 618.7 543.4 C 616.4 543.4 614.1 544.3 612.5 545.9 L 601.7 556.2 L 601.7 547.8 C 601.7 545.4 599.7 543.4 597.2 543.4 L 579.1 543.4 C 576.6 543.4 574.6 545.4 574.6 547.8 L 574.6 642.3 C 574.6 644.8 576.6 646.8 579.1 646.8 L 597.2 646.8 C 599.7 646.8 601.7 644.8 601.7 642.3 L 601.7 568.8 L 639 568.8 L 639 575.5 C 639 578 641 580 643.5 580 L 661.6 580 C 664.1 580 666.1 578 666.1 575.5 L 666.1 560 C 666.1 557.5 665.1 555.1 663.3 553.4 ZM 234.4 682.7 L 235.6 682.7 C 253.5 682.7 259.2 688.1 259.2 697.4 L 259.2 733.2 C 259.2 736.2 259.4 737.7 253.9 737.7 C 248.5 737.7 248.5 736.2 248.5 733.2 L 248.5 700.9 C 248.5 692.2 243.2 689.4 233.5 689.4 C 233.5 689.4 223.8 689 209.5 691.8 C 208.4 692 206.8 692.3 206.8 694.9 L 206.8 733.2 C 206.8 736.2 207 737.7 201.5 737.7 C 196.1 737.7 196.1 736.2 196.1 733.2 L 196.1 693 C 196.1 689.8 196.6 687.7 203.6 686 C 211.1 684.2 224.9 682.7 234.4 682.7M 306.9 739.1 C 281.1 739.1 277 733.9 277 721.4 C 277 707.1 289.5 706.5 306.6 706.5 L 327.1 706.5 C 328.3 706.5 329.9 706.1 329.9 703.4 L 329.9 700.9 C 329.9 692 326.9 690 312.4 690 C 301 690 290 691.1 287.9 691.4 C 285.1 691.6 283.8 692 283.8 688.3 C 283.8 685.2 284.5 684.5 287.3 684.1 C 289.1 683.8 299.6 682.7 312.7 682.7 C 319.1 682.7 327.9 683.2 333.8 685.6 C 340.3 688.3 340.6 693.5 340.6 698.9 L 340.6 729.8 C 340.6 732.9 340.1 735.2 333.2 736.7 C 324.9 738.5 314.9 739.1 306.9 739.1 M 329.9 716.5 C 329.9 714.6 329.4 713.4 327.3 713.4 L 306.6 713.4 C 293.8 713.4 288.3 714.5 288.3 721.8 C 288.3 730.7 292.3 732.5 307.9 732.5 C 316.5 732.5 325.6 731.3 327.3 730.9 C 328.4 730.6 329.9 730.4 329.9 727.4 ZM 394.9 684 C 398.2 684 398.6 684.7 398.6 687.4 C 398.6 690.1 398.2 690.8 394.9 690.8 L 375.9 690.8 C 374.1 690.8 372.8 691.4 372.8 693.8 L 372.8 723.6 C 372.8 731.9 379.6 731.8 385.7 731.8 C 389 731.8 393.8 731.3 396.2 731 C 399.1 730.7 400.3 730 400.3 733.7 C 400.3 736.9 399.7 737.4 396.9 737.8 C 393.8 738.2 388.9 738.8 382.9 738.8 C 367.4 738.8 362.1 734 362.1 724 L 362.1 670.7 C 362.1 667.7 362.1 666.2 367.5 666.2 C 373 666.2 372.8 667.7 372.8 670.7 L 372.8 681 C 372.8 683.4 374.1 684 375.9 684 ZM 414.1 688.5 C 414.1 685.5 414.1 684 419.5 684 C 425 684 424.8 685.5 424.8 688.5 L 424.8 717.6 C 424.8 729.1 430.8 732.4 445.5 732.4 C 463.3 732.4 466.2 726.6 466.2 717.5 L 466.2 686.8 C 466.2 684.9 467.1 684 470.8 684 C 474.9 684 475.6 685.1 475.6 687.7 L 475.6 717.7 C 475.6 728 473.7 739.1 445.3 739.1 C 420 739.1 414.1 730.4 414.1 717.7 ZM 496.4 692.9 C 496.4 689.7 496.9 687.5 503.9 685.9 C 511.1 684.2 522.9 682.7 532.1 682.7 C 535.4 682.7 535.9 683.3 535.9 686.4 C 535.9 689.2 535.8 690.4 532.5 690.4 C 529.1 690.4 520.1 690.4 509.8 692.4 C 508.6 692.7 507.1 693 507.1 695.6 L 507.1 733.2 C 507.1 736.2 507.3 737.7 501.8 737.7 C 496.4 737.7 496.4 736.2 496.4 733.2 ZM 600.2 714 L 555.6 714 C 554.1 714 553 714.5 553 717.1 C 553 731.4 566.5 731.7 579.3 731.7 C 587.7 731.7 598.4 730.2 598.4 730.2 C 601.3 729.8 602.6 729.5 602.6 733.2 C 602.6 736.3 601.9 736.9 599.1 737.4 C 599.1 737.4 590.6 738.9 579.5 738.9 C 550.6 738.9 541.5 732.4 541.5 710.9 C 541.5 692.9 546.4 682.7 574.8 682.7 C 601.2 682.7 607.6 691.6 607.6 707.6 C 607.6 710.8 607.1 714 600.2 714 M 574.7 689.3 C 557.9 689.3 553 692.2 553 705 C 553 706.7 554.3 707.2 555.9 707.2 L 593.5 707.2 C 595 707.2 596.4 706.7 596.4 705 C 596.4 692 590.9 689.3 574.7 689.3"/></svg></div>
       <span class="x" aria-hidden="true">×</span>
       <div class="rum"><svg role="img" aria-label="Rumble Sound System" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4000 1393"><path d="M1776.04,1316.15 L1872.10,1293.77 L1902.00,1277.95 L1907.60,1267.92 L1904.70,1247.67 L1883.29,1197.13 L1718.74,908.73 L1663.77,782.38 L1612.07,651.01 L1577.15,499.19 L1578.89,484.15 L1641.97,575.01 L1731.48,721.81 L1799.96,878.45 L1811.53,888.67 L1831.59,895.42 L1917.63,890.02 L1937.88,885.78 L1949.65,873.43 L1906.25,731.84 L1872.10,568.25 L1929.40,661.04 L2034.92,883.46 L2088.54,1010.01 L2104.75,1026.21 L2135.03,1021.78 L2234.57,954.26 L2238.43,928.99 L2217.40,898.70 L2221.07,895.61 L2357.65,913.94 L2473.97,910.47 L2529.53,899.67 L2585.08,880.57 L2666.10,834.27 L2682.69,873.43 L2690.02,923.97 L2696.39,936.32 L2711.63,940.95 L2812.71,880.76 L2848.21,852.21 L2854.96,837.94 L2848.21,787.39 L2862.29,762.12 L2878.49,752.09 L2988.26,939.21 L3015.07,965.83 L3035.32,972.01 L3065.61,964.48 L3176.92,903.14 L3272.98,877.10 L3333.56,868.42 L3500.42,871.69 L3626.97,886.93 L3743.29,917.99 L3808.88,955.80 L3819.10,956.57 L3849.39,940.56 L3885.85,908.73 L3920.76,868.42 L3923.08,848.16 L3920.18,841.60 L3894.91,830.80 L3743.29,786.43 L3631.98,765.60 L3515.66,754.60 L3394.32,755.37 L3308.29,765.60 L3156.66,802.06 L3090.88,830.80 L3084.71,827.90 L3025.10,715.83 L3080.66,709.08 L3156.66,713.32 L3176.92,707.15 L3257.75,628.44 L3269.32,605.48 L3252.73,593.52 L3186.95,588.51 L3100.91,594.30 L2974.56,618.02 L2903.76,478.94 L2913.79,476.82 L3040.34,516.36 L3151.45,541.44 L3424.61,572.88 L3460.10,595.26 L3475.15,596.61 L3576.23,530.64 L3583.76,509.42 L3576.23,496.49 L3508.14,453.67 L3474.19,418.37 L3437.53,362.62 L3409.95,271.56 L3399.34,264.04 L3328.54,285.07 L3305.39,297.03 L3291.50,312.08 L3311.37,357.60 L3376.38,448.65 L3374.07,453.67 L3283.02,445.18 L3171.71,425.12 L3050.37,393.48 L2913.79,348.53 L2797.47,303.01 L2661.09,237.23 L2595.31,186.69 L2549.78,135.18 L2524.51,133.25 L2433.46,169.52 L2398.16,188.42 L2385.43,205.98 L2396.04,231.25 L2446.38,286.80 L2382.92,314.78 L2375.20,322.30 L2375.97,337.35 L2387.93,345.06 L2453.71,361.65 L2478.98,379.98 L2484.00,395.22 L2433.46,370.91 L2392.95,360.69 L2312.12,350.85 L2190.78,352.59 L2140.24,339.27 L2074.46,304.17 L2027.97,256.52 L2013.70,249.77 L1983.41,255.36 L1947.92,270.60 L1907.60,300.89 L1886.38,322.30 L1890.43,342.36 L1942.90,379.21 L1988.43,403.13 L1953.12,428.40 L1947.92,438.62 L1969.14,468.91 L1998.65,544.72 L1752.12,195.75 L1730.51,178.58 L1700.22,179.55 L1629.43,199.80 L1616.70,210.99 L1615.92,221.02 L1666.47,291.82 L1691.74,342.36 L1742.09,468.91 L1763.11,539.70 L1760.80,548.19 L1532.01,185.72 L1482.82,81.75 L1442.31,76.92 L1371.51,87.92 L1356.27,92.16 L1352.99,99.69 L1359.75,165.47 L1463.14,610.50 L1439.61,580.21 L1418.78,463.89 L1403.73,413.16 L1362.06,327.31 L1323.09,266.55 L1310.75,261.53 L1285.48,264.81 L1204.65,290.08 L1194.43,302.04 L1193.08,317.09 L1272.94,443.64 L1303.22,524.46 L1300.72,531.99 L1239.95,567.87 L1227.41,585.23 L1234.94,603.36 L1260.21,613.78 L1307.85,645.80 L1307.47,686.31 L1301.68,711.58 L1295.70,714.09 L1251.14,686.31 L1212.37,640.79 L1177.26,580.21 L1157.00,529.48 L1132.12,408.14 L1123.82,297.03 L1125.37,231.25 L1118.61,220.44 L997.28,188.81 L966.99,188.62 L960.24,216.01 L956.77,345.83 L870.92,305.71 L648.31,247.64 L552.24,212.73 L481.45,166.43 L444.79,129.97 L433.80,104.70 L415.67,96.41 L390.39,103.35 L360.11,123.99 L251.89,226.23 L247.84,251.50 L337.92,393.10 L417.98,504.21 L350.08,477.01 L284.30,467.17 L223.53,472.19 L178.01,488.01 L135.95,514.43 L79.62,610.50 L76.92,625.55 L86.95,644.45 L112.42,642.52 L163.54,595.26 L178.01,587.93 L198.26,586.97 L289.31,598.73 L451.16,660.46 L521.96,699.24 L588.70,752.09 L720.84,913.94 L778.14,994.77 L800.13,1015.02 L840.44,990.72 L941.72,904.87 L948.09,888.67 L941.72,876.32 L881.92,822.89 L760.58,696.34 L754.60,684.00 L956.77,740.33 L1159.12,811.32 L1341.23,892.72 L1508.09,997.85 L1543.39,1026.21 L1651.61,1141.38 L1706.98,1212.17 Z M2785.13,701.55 L2674.59,463.89 L2645.85,390.59 L2681.34,401.39 L2693.88,413.16 L2832.97,676.28 L2832.97,683.03 L2792.46,704.83 Z M2357.65,814.40 L2276.63,814.40 L2221.07,804.37 L2175.54,786.82 L2175.54,779.49 L2230.52,752.09 L2243.64,736.85 L2243.06,716.60 L2211.04,665.09 L2357.65,664.32 L2433.46,675.12 L2499.24,695.38 L2539.75,714.28 L2570.04,739.36 L2582.00,762.12 L2581.03,777.36 L2565.02,788.55 L2514.29,799.16 Z M2580.07,631.33 L2549.78,622.46 L2513.32,610.50 L2559.81,583.11 L2567.14,590.25 Z M2362.66,573.46 L2231.10,572.30 L2160.30,561.31 L2096.45,433.41 L2281.84,452.70 L2362.66,471.80 L2411.08,504.21 L2434.81,529.48 L2451.01,559.96 L2438.47,566.71 Z M1471.44,832.92 L1366.50,779.87 L1363.41,772.35 L1417.04,743.03 L1438.84,767.14 L1481.08,832.92 Z M1110.90,671.07 L1088.33,665.09 L1011.36,635.77 L1047.82,604.33 L1058.04,602.98 Z M931.50,582.72 L820.38,581.76 L744.38,570.95 L638.28,546.07 L606.84,509.42 L509.03,367.82 L526.97,366.09 L744.38,406.79 L820.38,427.43 L891.18,456.18 L966.99,507.30 L983.19,539.70 L988.79,564.97 L985.32,575.01 Z" fill-rule="evenodd"/></svg></div>
     </div>
-    <p class="sub"><span class="eu" lang="eu">Bilboko techno eta drum &amp; bass kolektiboa, eta soinu-sistema propioa.</span><span class="es" lang="es">Colectivo de techno y drum &amp; bass de Bilbao, con sound system propio.</span></p>
-    <p class="go"><span class="eu" lang="eu">Dosierra PDFan: </span><span class="es" lang="es">El dosier en PDF: </span><span class="eu" lang="eu"><a href="../dosier/Encore_x_Rumble_dosier_euskara.pdf">euskaraz</a>, <a href="../dosier/Encore_x_Rumble_dosier_castellano.pdf">gaztelaniaz</a> edo <a href="../dosier/Encore_x_Rumble_dosier_elebiduna_bilingue.pdf">bi hizkuntzetan</a></span><span class="es" lang="es"><a href="../dosier/Encore_x_Rumble_dosier_euskara.pdf">en euskera</a>, <a href="../dosier/Encore_x_Rumble_dosier_castellano.pdf">en castellano</a> o <a href="../dosier/Encore_x_Rumble_dosier_elebiduna_bilingue.pdf">bilingüe</a></span>.</p>
   </section>
 
-  <div class="wall">
-    <img src="../assets/encore_banner.jpg" alt="Pintadaz betetako horma, argi berdez argiztatua" width="1707" height="282">
-    <div class="tape" aria-hidden="true"><div class="track"><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span><span>Encore Nature × Rumble Sound System</span></div></div>
-  </div>
-
-  <section class="band">
-    <div class="wrap">
-      <h2><span class="eu" lang="eu">Nor gara</span><span class="es" lang="es">Quiénes somos</span></h2>
-      <div class="who eu" lang="eu">
-        <p class="lead">Encore Nature musika elektronikoaren, underground kulturaren eta autogestio komunitarioaren inguruko <mark>kolektibo eta marka kulturala</mark> da. Nojan sortu zen, eta gero Bilbo Handira ekarri zuen jarduera. Musika elektronikoaren eszena aktibatzeko sortu zen, eta gaur egun ekintza artistiko eta komunitarioa da. Bi ildotan egiten du lan:</p>
-        <p class="lead">Tokiko artisten eta artista berrien saioak doan grabatzea, editatzea eta zabaltzea. Lau urtean <a data-in href="../office-sets/index.html">ia ehun saio</a> daramatza.</p>
-        <p class="lead">Doako festak antolatzea, irabazi-asmorik gabe.</p>
-        <p class="lead">Rumble Sound System, berriz, gure ekipo propioa eraikitzeko elkartu garen <mark>soinu-teknikari talde bat</mark> gara.</p>
+  <section class="hoja p4" id="nor">
+    <div class="tx">
+      <h2 class="h1"><span class="eu" lang="eu">Nor gara?</span><span class="es" lang="es">¿Quiénes somos?</span></h2>
+      <div class="t eu" lang="eu">
+        <p>Encore Nature musika elektronikoaren, underground kulturaren eta autogestio komunitarioaren inguruko kolektibo eta marka kulturala da. Nojan sortu zen, eta gero Bilbo Handira ekarri zuen jarduera. Musika elektronikoaren eszena aktibatzeko sortu zen, eta gaur egun ekintza artistiko eta komunitarioa da. Bi ildotan egiten du lan:</p>
+        <p>Tokiko artisten eta artista berrien saioak doan grabatzea, editatzea eta zabaltzea. Lau urtean ia ehun saio daramatza.</p>
+        <p>Doako festak antolatzea, irabazi-asmorik gabe.</p>
+        <p>Rumble Sound System, berriz, gure ekipo propioa eraikitzeko elkartu garen soinu-teknikari talde bat gara.</p>
+        <p>Hauekin lan egin dugu: David Mallada (Aquasella), Blvck Pudding, Jarrera Klubb eta Sastraka Gaztetxea (Portugalete).</p>
       </div>
-      <div class="who es" lang="es">
-        <p class="lead">Encore Nature es un <mark>colectivo y marca cultural de música electrónica</mark>, cultura underground y autogestión comunitaria. Nació en Noja y después trasladó su actividad a la zona del Gran Bilbao. Nació para activar la escena de música electrónica y hoy es una acción artística y comunitaria. Trabaja en dos líneas:</p>
-        <p class="lead">Grabar, editar y difundir gratis sesiones de artistas locales y emergentes. En cuatro años lleva <a data-in href="../office-sets/index.html">casi cien sesiones</a>.</p>
-        <p class="lead">Organizar fiestas sin entrada y sin ánimo de lucro.</p>
-        <p class="lead">Rumble Sound System somos un <mark>grupo de técnicos de sonido</mark> que nos hemos juntado para construir nuestro propio equipo.</p>
-      </div>
-      <p class="with"><span class="eu" lang="eu">Hauekin lan egin dugu: David Mallada (Aquasella), Blvck Pudding, Jarrera Klubb eta Sastraka Gaztetxea (Portugalete).</span><span class="es" lang="es">Hemos trabajado con David Mallada (Aquasella), Blvck Pudding, Jarrera Klubb y Sastraka Gaztetxea (Portugalete).</span></p>
-    </div>
-  </section>
-
-  <section class="band rule lineup" aria-labelledby="festa">
-    <div class="wrap">
-      <h2 id="festa"><span class="eu" lang="eu">Festa bat baino gehiago</span><span class="es" lang="es">Más que una fiesta</span></h2>
-      <ul>
-        <li><h3><span class="eu" lang="eu">Merkatu sortzailea</span><span class="es" lang="es">Mercado creativo</span></h3>
-          <p><span class="eu" lang="eu">Tokiko marken merkatua.</span><span class="es" lang="es">Con marcas locales.</span></p></li>
-        <li><h3>Graffesta</h3>
-          <p><span class="eu" lang="eu">Zuzeneko hiri-artea.</span><span class="es" lang="es">Arte urbano en directo.</span></p></li>
-        <li class="t2"><h3><span class="eu" lang="eu">Mahai-inguruak</span><span class="es" lang="es">Mesas redondas</span></h3>
-          <p><span class="eu" lang="eu">Euskaraz, gazteriari eta aisialdiari buruz.</span><span class="es" lang="es">En euskera, sobre juventud y ocio.</span></p></li>
-        <li class="t2"><h3><span class="eu" lang="eu">DJ berriak</span><span class="es" lang="es">DJs emergentes</span></h3>
-          <p><span class="eu" lang="eu">Bizkaian hasten ari direnentzako erakusleihoa.</span><span class="es" lang="es">Escaparate para los que empiezan en Bizkaia.</span></p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="proposamenak" class="band rule">
-    <div class="wrap">
-      <h2><span class="eu" lang="eu">Zer proposatzen dugu</span><span class="es" lang="es">Qué proponemos</span></h2>
-      <div class="plans">
-        <div class="plan">
-          <span class="when"><span class="eu" lang="eu">Egunez</span><span class="es" lang="es">De día</span></span>
-          <h3><span class="eu" lang="eu">Arratsalde elektronikoa espazio publikoan</span><span class="es" lang="es">Tarde electrónica en espacio público</span></h3>
-          <p><span class="eu" lang="eu">Doan, plaza, parke edo historia duen gune batean. Merkatu sortzailearekin eta graffestarekin.</span><span class="es" lang="es">Gratuita, en una plaza, parque o espacio con historia. Con mercado creativo y graffesta.</span></p>
-        </div>
-        <div class="plan">
-          <span class="when"><span class="eu" lang="eu">Jaietan</span><span class="es" lang="es">En fiestas</span></span>
-          <h3><span class="eu" lang="eu">Elektronika agertokia</span><span class="es" lang="es">Escenario de electrónica</span></h3>
-          <p><span class="eu" lang="eu">Saio bat edo gau osoa herriko jaietan edo txosnetan, kolektiboko DJekin eta soinu propioarekin.</span><span class="es" lang="es">Sesión o noche completa en las fiestas del pueblo, con DJs del colectivo y sonido propio.</span></p>
-        </div>
-        <div class="plan">
-          <span class="when"><span class="eu" lang="eu">Aretoan</span><span class="es" lang="es">En sala</span></span>
-          <h3><span class="eu" lang="eu">Klub gaua</span><span class="es" lang="es">Noche de club</span></h3>
-          <p><span class="eu" lang="eu">Sarreradun saioa, DJ egoiliarrekin eta artista gonbidatu batekin, lizentzia duen areto batean.</span><span class="es" lang="es">Fecha con entrada, residentes y artista invitado, en sala con licencia.</span></p>
-        </div>
+      <div class="t es" lang="es">
+        <p>Encore Nature es un colectivo y marca cultural de música electrónica, cultura underground y autogestión comunitaria. Nació en Noja y después trasladó su actividad a la zona del Gran Bilbao. Nació para activar la escena de música electrónica y hoy es una acción artística y comunitaria. Trabaja en dos líneas:</p>
+        <p>Grabar, editar y difundir gratis sesiones de artistas locales y emergentes. En cuatro años lleva casi cien sesiones.</p>
+        <p>Organizar fiestas sin entrada y sin ánimo de lucro.</p>
+        <p>Rumble Sound System somos un grupo de técnicos de sonido que nos hemos juntado para construir nuestro propio equipo.</p>
+        <p>Hemos trabajado con David Mallada (Aquasella), Blvck Pudding, Jarrera Klubb y Sastraka Gaztetxea (Portugalete).</p>
       </div>
     </div>
+    <figure class="foto"><img src="../assets/fotos/sastraka.jpg" alt="Jendea eserita Sastraka Gaztetxean, agertokiaren aurrean" width="1600" height="1068" loading="lazy" style="object-position:34% 50%"></figure>
+    <div class="pie" aria-hidden="true"><span>Encore Nature</span><span>13</span></div>
   </section>
 
-  <section class="band night">
-    <div class="wrap grid">
-      <div class="stack"><img src="../assets/rumble_montado.jpg" alt="Rumble Sound System kanpoan muntatuta: kutxa beltz, gorri eta zurien dorrea" width="1000" height="1429" loading="lazy"><div class="tape still" aria-hidden="true"><div class="track"><span>Rumble</span><span>+3 scoops</span><span>Rumble</span><span>+3 scoops</span><span>Rumble</span><span>+3 scoops</span><span>Rumble</span><span>+3 scoops</span></div></div></div>
-      <div>
-        <h2>Rumble Sound System</h2>
-        <p><span class="eu" lang="eu">Ekipo propioa, guk geuk eraikia eta musika elektronikorako pentsatua. Guk eraman, muntatu eta kudeatzen dugu; beraz, antolatzaileak ez du soinurik aparte kontratatu beharrik.</span><span class="es" lang="es">Equipo propio, construido por nosotros y pensado para electrónica. Lo llevamos, lo montamos y lo operamos, así que el organizador no tiene que contratar sonido aparte.</span></p>
-        <p class="soft"><span class="eu" lang="eu">Konfigurazioa: baxuetarako 3 scoop, 15 hazbeteko 2 kick bin, 4 ertain eta 4 altu (tweeter).</span><span class="es" lang="es">Configuración: 3 scoops de graves, 2 kick bins de 15", 4 medios y 4 agudos.</span></p>
-        <div class="need">
-          <h3><span class="eu" lang="eu">Zer behar dugu</span><span class="es" lang="es">Qué necesitamos</span></h3>
-          <ul>
-            <li><span class="eu" lang="eu">Gunea eta data.</span><span class="es" lang="es">Espacio y fecha.</span></li>
-            <li><span class="eu" lang="eu">16 A-ko korronte-hartune trifasikoa, agertokitik gertu.</span><span class="es" lang="es">Toma de corriente trifásica de 16 A cerca del escenario.</span></li>
-          </ul>
-        </div>
+  <section class="hoja formatos" id="proposamenak">
+    <h2 class="h1"><span class="eu" lang="eu">Zer proposatzen dugu</span><span class="es" lang="es">Qué proponemos</span></h2>
+    <div class="formato">
+      <figure class="a c4"><img src="../assets/fotos/merkatua.jpg" alt="Merkatu sortzaileko postua: eskuz margotutako jertseak, graffitiz betetako horma baten aurrean" width="1040" height="953" loading="lazy" style="object-position:30% 50%"></figure>
+      <div class="t">
+        <p><span class="eu" lang="eu"><b>Egunez: arratsalde elektronikoa espazio publikoan.</b> Doan, plaza, parke edo historia duen gune batean. Merkatu sortzailearekin eta graffestarekin.</span><span class="es" lang="es"><b>De día: tarde electrónica en espacio público.</b> Gratuita, en una plaza, parque o espacio con historia. Con mercado creativo y graffesta.</span></p>
       </div>
     </div>
+    <div class="formato">
+      <figure class="b c4"><img src="../assets/guia/rumble-detalle.jpg" alt="Rumble Sound System gertutik: altuak, ertainak eta kick binak" width="1040" height="953" loading="lazy"></figure>
+      <div class="t">
+        <p><span class="eu" lang="eu"><b>Jaietan: elektronika agertokia.</b> Saio bat edo gau osoa herriko jaietan edo txosnetan, kolektiboko DJekin eta soinu propioarekin.</span><span class="es" lang="es"><b>En fiestas: escenario de electrónica.</b> Sesión o noche completa en las fiestas del pueblo, con DJs del colectivo y sonido propio.</span></p>
+      </div>
+    </div>
+    <div class="formato">
+      <figure class="z c4"><img src="../assets/guia/aretoa.jpg" alt="Jendea dantzan areto ilun batean, besoa altxatuta" width="1040" height="953" loading="lazy"></figure>
+      <div class="t">
+        <p><span class="eu" lang="eu"><b>Aretoan: klub gaua.</b> Sarreradun saioa, DJ egoiliarrekin eta artista gonbidatu batekin, lizentzia duen areto batean.</span><span class="es" lang="es"><b>En sala: noche de club.</b> Fecha con entrada, residentes y artista invitado, en sala con licencia.</span></p>
+      </div>
+    </div>
+    <div class="pie" aria-hidden="true"><span>Encore Nature</span><span>14</span></div>
   </section>
 
-  <section class="band contact">
-    <div class="wrap">
-      <h2><span class="eu" lang="eu">Harremana</span><span class="es" lang="es">Contacto</span></h2>
-      <p><span class="eu" lang="eu">Gurekin festa bat antolatu nahi baduzu, idatz iezaguzu:</span><span class="es" lang="es">Si quieres montar una fiesta con nosotros, escríbenos:</span></p>
-      <a class="big" href="mailto:endikabr@gmail.com">endikabr@gmail.com</a>
-      <p><span class="eu" lang="eu">Dosierra (PDF): </span><span class="es" lang="es">Dosier (PDF): </span><span class="eu" lang="eu"><a href="../dosier/Encore_x_Rumble_dosier_euskara.pdf">euskaraz</a>, <a href="../dosier/Encore_x_Rumble_dosier_castellano.pdf">gaztelaniaz</a> edo <a href="../dosier/Encore_x_Rumble_dosier_elebiduna_bilingue.pdf">bi hizkuntzetan</a></span><span class="es" lang="es"><a href="../dosier/Encore_x_Rumble_dosier_euskara.pdf">en euskera</a>, <a href="../dosier/Encore_x_Rumble_dosier_castellano.pdf">en castellano</a> o <a href="../dosier/Encore_x_Rumble_dosier_elebiduna_bilingue.pdf">bilingüe</a></span>. Rumble Sound System: <a href="https://www.instagram.com/rumble_soundsystem/">@rumble_soundsystem</a>.</p>
+  <section class="hoja p7" id="festa">
+    <div class="tx">
+      <h2 class="h1"><span class="eu" lang="eu">Festa bat baino gehiago</span><span class="es" lang="es">Más que una fiesta</span></h2>
+      <div class="t eu" lang="eu">
+        <p><b>Merkatu sortzailea.</b> Tokiko marken merkatua.</p>
+        <p><b>Graffesta.</b> Zuzeneko hiri-artea.</p>
+        <p><b>Mahai-inguruak.</b> Euskaraz, gazteriari eta aisialdiari buruz.</p>
+        <p><b>DJ berriak.</b> Bizkaian hasten ari direnentzako erakusleihoa.</p>
+      </div>
+      <div class="t es" lang="es">
+        <p><b>Mercado creativo.</b> Con marcas locales.</p>
+        <p><b>Graffesta.</b> Arte urbano en directo.</p>
+        <p><b>Mesas redondas.</b> En euskera, sobre juventud y ocio.</p>
+        <p><b>DJs emergentes.</b> Escaparate para los que empiezan en Bizkaia.</p>
+      </div>
+    </div>
+    <figure class="foto c4"><img src="../assets/fotos/adabakiak.jpg" alt="Oihalezko adabakiak mahai baten gainean, eskuak aukeratzen" width="1600" height="1068" loading="lazy" style="object-position:70% 50%"></figure>
+    <div class="pie" aria-hidden="true"><span>Encore Nature</span><span>15</span></div>
+  </section>
+
+  <section class="hoja dos">
+    <div class="tx">
+      <div id="jartzen">
+        <h2 class="h1"><span class="eu" lang="eu">Zer jartzen dugu</span><span class="es" lang="es">Qué ponemos</span></h2>
+        <div class="t eu" lang="eu">
+        <p><b>DJak.</b> Kolektibokoak eta, klub gauetan, artista gonbidatu bat.</p>
+        <p><b>Soinua.</b> Rumble Sound System, ekipo propioa, guk geuk eraikia eta musika elektronikorako pentsatua: baxuetarako 3 scoop, 15 hazbeteko 2 kick bin, 4 ertain eta 4 altu (tweeter).</p>
+        <p><b>Muntaketa.</b> Guk eraman, muntatu eta kudeatzen dugu; beraz, antolatzaileak ez du soinurik aparte kontratatu beharrik.</p>
+      </div>
+      <div class="t es" lang="es">
+        <p><b>DJs.</b> Los del colectivo y, en las noches de club, un artista invitado.</p>
+        <p><b>Sonido.</b> Rumble Sound System, equipo propio, construido por nosotros y pensado para electrónica: 3 scoops de graves, 2 kick bins de 15", 4 medios y 4 agudos.</p>
+        <p><b>Montaje.</b> Lo llevamos, lo montamos y lo operamos, así que el organizador no tiene que contratar sonido aparte.</p>
+      </div>
+      </div>
+      <div id="beharrak">
+        <h2 class="h1"><span class="eu" lang="eu">Zer behar dugu</span><span class="es" lang="es">Qué necesitamos</span></h2>
+        <div class="t eu" lang="eu">
+        <p><b>Gunea eta data.</b></p>
+        <p><b>Korrontea.</b> 16 A-ko korronte-hartune trifasikoa, agertokitik gertu.</p>
+        <p><b>Hurrengo urratsa.</b> Gunea eta data jakinda, kasu bakoitzera egokitutako proposamena prestatzen dugu.</p>
+      </div>
+      <div class="t es" lang="es">
+        <p><b>Espacio y fecha.</b></p>
+        <p><b>Corriente.</b> Toma trifásica de 16 A cerca del escenario.</p>
+        <p><b>Siguiente paso.</b> Con el espacio y la fecha preparamos una propuesta ajustada a cada caso.</p>
+      </div>
+      </div>
+    </div>
+    <figure class="foto"><img src="../assets/guia/rumble.jpg" alt="Rumble Sound System kanpoan muntatuta: kutxa beltz, gorri eta zurien dorrea" width="1100" height="1900" loading="lazy" style="object-position:50% 60%"></figure>
+    <div class="pie" aria-hidden="true"><span>Encore Nature</span><span>16</span></div>
+  </section>
+
+  <section class="hoja fin" id="harremana">
+    <div class="lomo"><svg class="trazo" viewBox="0 0 300.5 1233.5" aria-hidden="true" focusable="false"><path transform="translate(0 1233.5) rotate(-90)" d="M1233.5 25.5C1233.5 21.7 1231.9 18.1 1229.2 15.4L1216.7 3.7C1214.1 1.3 1210.8 0.0 1207.2 0.0L1072.8 0.0C1069.3 0.0 1065.9 1.3 1063.3 3.7L1050.5 15.8C1047.8 18.4 1046.2 22.0 1046.2 25.8L1046.2 133.4C1046.2 137.3 1047.8 140.9 1050.5 143.5L1063.0 155.2C1065.6 157.6 1068.9 159.0 1072.5 159.0L1207.2 159.0C1210.8 159.0 1214.1 157.6 1216.7 155.2L1229.2 143.5C1231.9 140.9 1233.5 137.3 1233.5 133.4L1233.5 112.9C1233.5 109.1 1230.4 106.0 1226.6 106.0L1198.8 106.0C1195.0 106.0 1191.9 109.1 1191.9 112.9L1191.9 119.9L1108.2 119.9L1233.5 53.0ZM1087.8 39.1L1186.8 39.1L1087.8 90.4ZM1087.8 39.1M170.5 3.7C168.0 1.3 164.6 0.0 161.1 0.0L26.6 0.0C23.1 0.0 19.7 1.3 17.2 3.7L4.4 15.8C1.6 18.4 0.0 22.0 0.0 25.8L0.0 133.4C0.0 137.3 1.6 140.9 4.4 143.5L16.8 155.2C19.4 157.6 22.8 159.0 26.3 159.0L161.1 159.0C164.6 159.0 168.0 157.6 170.5 155.2L183.0 143.5C185.8 140.9 187.4 137.3 187.4 133.4L187.4 112.9C187.4 109.1 184.3 106.0 180.4 106.0L152.6 106.0C148.8 106.0 145.7 109.1 145.7 112.9L145.7 119.9L62.0 119.9L180.0 56.9C184.5 54.5 187.4 49.8 187.4 44.7L187.4 25.5C187.4 21.7 185.8 18.1 183.0 15.4ZM41.6 39.1L140.6 39.1L41.6 90.4ZM41.6 39.1M388.5 3.7C386.0 1.3 382.6 0.0 379.1 0.0L285.7 0.0C282.1 0.0 278.7 1.4 276.1 3.9L259.6 19.7L259.6 6.9C259.6 3.1 256.6 0.0 252.7 0.0L224.9 0.0C221.1 0.0 218.0 3.1 218.0 6.9L218.0 152.1C218.0 155.9 221.1 159.0 224.9 159.0L252.7 159.0C256.6 159.0 259.6 155.9 259.6 152.1L259.6 39.1L363.7 39.1L363.7 152.1C363.7 155.9 366.8 159.0 370.6 159.0L398.5 159.0C402.3 159.0 405.4 155.9 405.4 152.1L405.4 25.5C405.4 21.7 403.8 18.1 401.0 15.4ZM388.5 3.7M610.4 3.7C607.9 1.3 604.5 0.0 601.0 0.0L466.2 0.0C462.7 0.0 459.3 1.3 456.7 3.7L444.3 15.4C441.5 18.1 439.9 21.7 439.9 25.5L439.9 133.4C439.9 137.3 441.5 140.9 444.3 143.5L456.7 155.2C459.3 157.6 462.7 159.0 466.2 159.0L601.0 159.0C604.5 159.0 607.9 157.6 610.4 155.2L622.9 143.5C625.7 140.9 627.3 137.3 627.3 133.4L627.3 112.9C627.3 109.1 624.2 106.0 620.4 106.0L592.5 106.0C588.7 106.0 585.6 109.1 585.6 112.9L585.6 119.9L481.5 119.9L481.5 39.1L585.6 39.1L585.6 46.1C585.6 49.9 588.7 53.0 592.5 53.0L620.4 53.0C624.2 53.0 627.3 49.9 627.3 46.1L627.3 25.5C627.3 21.7 625.7 18.1 622.9 15.4ZM610.4 3.7M829.4 3.7C826.9 1.3 823.5 0.0 820.0 0.0L685.2 0.0C681.7 0.0 678.3 1.3 675.7 3.7L663.2 15.4C660.5 18.1 658.9 21.7 658.9 25.5L658.9 133.4C658.9 137.3 660.5 140.9 663.2 143.5L675.7 155.2C678.3 157.6 681.7 159.0 685.2 159.0L820.0 159.0C823.5 159.0 826.9 157.6 829.4 155.2L841.9 143.5C844.7 140.9 846.2 137.3 846.2 133.4L846.2 25.5C846.2 21.7 844.7 18.1 841.9 15.4ZM804.6 119.9L700.5 119.9L700.5 39.1L804.6 39.1ZM804.6 119.9M1005.5 3.7C1002.9 1.3 999.6 0.0 996.1 0.0L949.5 0.0C945.9 0.0 942.5 1.4 939.9 3.9L923.4 19.7L923.4 6.9C923.4 3.1 920.3 0.0 916.5 0.0L888.7 0.0C884.9 0.0 881.8 3.1 881.8 6.9L881.8 152.1C881.8 155.9 884.9 159.0 888.7 159.0L916.5 159.0C920.3 159.0 923.4 155.9 923.4 152.1L923.4 39.1L980.7 39.1L980.7 49.4C980.7 53.2 983.8 56.3 987.6 56.3L1015.4 56.3C1019.3 56.3 1022.3 53.2 1022.3 49.4L1022.3 25.5C1022.3 21.7 1020.8 18.1 1018.0 15.4ZM1005.5 3.7M94.2 213.9L96.1 213.9C123.7 213.9 132.4 222.1 132.4 236.4L132.4 291.5C132.4 296.1 132.6 298.4 124.3 298.4C115.9 298.4 115.9 296.1 115.9 291.5L115.9 241.9C115.9 228.4 107.8 224.2 92.8 224.2C92.8 224.2 77.9 223.6 56.0 227.8C54.2 228.2 51.9 228.6 51.9 232.6L51.9 291.5C51.9 296.1 52.1 298.4 43.7 298.4C35.4 298.4 35.4 296.1 35.4 291.5L35.4 229.7C35.4 224.8 36.2 221.5 46.8 218.9C58.5 216.2 79.6 213.9 94.2 213.9ZM94.2 213.9M205.5 300.5C165.7 300.5 159.5 292.5 159.5 273.4C159.5 251.3 178.8 250.5 205.0 250.5L236.6 250.5C238.3 250.5 240.9 249.8 240.9 245.6L240.9 241.8C240.9 228.2 236.2 225.0 213.9 225.0C196.4 225.0 179.5 226.7 176.2 227.1C172.0 227.6 170.0 228.2 170.0 222.5C170.0 217.7 171.0 216.6 175.3 216.0C178.2 215.6 194.3 213.9 214.5 213.9C224.2 213.9 237.8 214.5 246.9 218.3C256.8 222.5 257.4 230.5 257.4 238.7L257.4 286.2C257.4 291.1 256.6 294.6 245.9 296.9C233.1 299.7 217.8 300.5 205.5 300.5ZM240.9 265.8C240.9 262.9 240.1 261.0 236.8 261.0L205.0 261.0C185.4 261.0 176.8 262.7 176.8 274.0C176.8 287.7 183.0 290.4 207.1 290.4C220.3 290.4 234.3 288.5 236.8 287.9C238.5 287.5 240.9 287.3 240.9 282.6ZM240.9 265.8M340.6 215.8C345.7 215.8 346.3 216.9 346.3 221.1C346.3 225.3 345.7 226.3 340.6 226.3L311.3 226.3C308.6 226.3 306.6 227.2 306.6 231.0L306.6 276.8C306.6 289.6 317.1 289.4 326.4 289.4C331.5 289.4 338.9 288.5 342.6 288.1C347.0 287.7 349.0 286.6 349.0 292.3C349.0 297.2 348.0 298.0 343.7 298.6C338.9 299.3 331.3 300.1 322.2 300.1C298.3 300.1 290.1 292.7 290.1 277.4L290.1 195.4C290.1 190.8 290.1 188.5 298.4 188.5C306.8 188.5 306.6 190.8 306.6 195.4L306.6 211.2C306.6 215.0 308.6 215.8 311.3 215.8ZM340.6 215.8M369.9 222.7C369.9 218.1 369.9 215.8 378.2 215.8C386.6 215.8 386.4 218.1 386.4 222.7L386.4 267.5C386.4 285.2 395.5 290.2 418.2 290.2C445.6 290.2 450.1 281.4 450.1 267.3L450.1 220.2C450.1 217.2 451.4 215.8 457.1 215.8C463.5 215.8 464.4 217.5 464.4 221.4L464.4 267.7C464.4 283.5 461.5 300.5 417.8 300.5C379.0 300.5 369.9 287.3 369.9 267.7ZM369.9 222.7M496.2 229.4C496.2 224.6 497.0 221.2 507.6 218.7C518.7 216.2 537.0 213.9 551.2 213.9C556.2 213.9 557.0 214.7 557.0 219.6C557.0 223.8 556.8 225.7 551.8 225.7C546.5 225.7 532.7 225.7 516.8 228.8C515.0 229.2 512.7 229.7 512.7 233.6L512.7 291.5C512.7 296.1 512.9 298.4 504.5 298.4C496.2 298.4 496.2 296.1 496.2 291.5ZM496.2 229.4M655.6 262.0L587.1 262.0C584.7 262.0 583.0 262.7 583.0 266.7C583.0 288.7 603.8 289.2 623.6 289.2C636.4 289.2 652.9 286.8 652.9 286.8C657.3 286.2 659.3 285.8 659.3 291.5C659.3 296.3 658.3 297.1 654.0 298.0C654.0 298.0 640.8 300.3 623.7 300.3C579.3 300.3 565.3 290.2 565.3 257.2C565.3 229.4 572.9 213.9 616.6 213.9C657.1 213.9 667.0 227.6 667.0 252.2C667.0 257.0 666.2 262.0 655.6 262.0ZM616.4 224.0C590.6 224.0 583.0 228.4 583.0 248.2C583.0 250.7 585.1 251.5 587.4 251.5L645.3 251.5C647.6 251.5 649.8 250.7 649.8 248.2C649.8 228.2 641.4 224.0 616.4 224.0ZM616.4 224.0 "/></svg></div>
+    <div class="dc">
+      <div class="firma">
+      <p class="n"><span class="eu" lang="eu">Bilbo <b>Handia</b></span><span class="es" lang="es">Gran <b>Bilbao</b></span></p>
+      <p class="s"><span class="eu" lang="eu">Musika Elektronikoa</span><span class="es" lang="es">Música Electrónica</span></p>
+    </div>
+      <h2 class="h1"><span class="eu" lang="eu">Harremana</span><span class="es" lang="es">Contacto</span></h2>
+      <div class="t">
+        <p><span class="eu" lang="eu">Gurekin festa bat antolatu nahi baduzu, idatz iezaguzu:</span><span class="es" lang="es">Si quieres montar una fiesta con nosotros, escríbenos:</span></p>
+        <p class="mail"><a href="mailto:endikabr@gmail.com">endikabr@gmail.com</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/encorenature/">@encorenature</a>, <a href="https://www.instagram.com/rumble_soundsystem/">@rumble_soundsystem</a></p>
+        <p><span class="eu" lang="eu">Dosierra PDFan: <a href="../dosier/Encore_x_Rumble_dosier_euskara.pdf">euskaraz</a>, <a href="../dosier/Encore_x_Rumble_dosier_castellano.pdf">gaztelaniaz</a> edo <a href="../dosier/Encore_x_Rumble_dosier_elebiduna_bilingue.pdf">bi hizkuntzetan</a>.</span><span class="es" lang="es">Dosier en PDF: <a href="../dosier/Encore_x_Rumble_dosier_euskara.pdf">en euskera</a>, <a href="../dosier/Encore_x_Rumble_dosier_castellano.pdf">en castellano</a> o <a href="../dosier/Encore_x_Rumble_dosier_elebiduna_bilingue.pdf">bilingüe</a>.</span></p>
+      </div>
     </div>
   </section>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p class="ig"><a href="https://www.instagram.com/encorenature/">@encorenature</a></p>
-    <p><span class="eu" lang="eu">Idatz iezaguzu Instagramen edo, festa bat antolatzeko, <a href="mailto:endikabr@gmail.com">endikabr@gmail.com</a> helbidera. Office Set guztiak YouTuben: <a href="https://www.youtube.com/channel/UCo2qzivn4kghdH7Z7auEcPg">@EncoreNature</a>.</span><span class="es" lang="es">Escríbenos por Instagram o, para organizar una fiesta, a <a href="mailto:endikabr@gmail.com">endikabr@gmail.com</a>. Todos los Office Sets en YouTube: <a href="https://www.youtube.com/channel/UCo2qzivn4kghdH7Z7auEcPg">@EncoreNature</a>.</span></p>
-    <p class="small">Encore Nature, Bilbo</p>
-  </div>
-</footer>
-
-<script>
-{
-  const root = document.documentElement;
-  const btnEu = document.getElementById('btn-eu');
-  const btnEs = document.getElementById('btn-es');
-  const inLinks = document.querySelectorAll('a[data-in]');
-  const setLang = (l, save) => {
-    root.dataset.lang = l;
-    root.lang = l;
-    btnEu.setAttribute('aria-pressed', String(l === 'eu'));
-    btnEs.setAttribute('aria-pressed', String(l === 'es'));
-    inLinks.forEach(a => {
-      const base = a.getAttribute('href').split('#')[0];
-      a.setAttribute('href', l === 'es' ? base + '#es' : base);
-    });
-    if (save) { try { localStorage.setItem('encore-lang', l); } catch (e) {} }
-  };
-  let start = 'eu';
-  try { if (localStorage.getItem('encore-lang') === 'es') start = 'es'; } catch (e) {}
-  if (location.hash === '#es') start = 'es';
-  setLang(start, false);
-  btnEu.addEventListener('click', () => setLang('eu', true));
-  btnEs.addEventListener('click', () => setLang('es', true));
-  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  const ytUrl = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
-  const embed = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  const blockedHtml = id => `<div class="blocked"><p><span class="eu" lang="eu">Bideoa ezin da hemen ikusi.</span><span class="es" lang="es">El vídeo no se puede ver aquí.</span> <a href="${ytUrl(id)}">YouTube</a></p></div>`;
-  const plain = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
-}
-</script>
+<script src="../assets/web.js"></script>
 </body>
 </html>
