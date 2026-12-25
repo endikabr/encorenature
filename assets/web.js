@@ -1,6 +1,9 @@
 /* Hizkuntza eta goiburua, orri guztietarako. Idioma y cabecera, para todas las páginas.
    Con #es en la dirección la web abre en castellano; con #eu, en euskera. */
+const SAIOAK = 93;   /* zenbat Office Set dauden: cuántas sesiones hay. Cámbialo aquí y cambia en toda la web */
+
 (() => {
+  document.querySelectorAll('.kop').forEach(k => { k.textContent = SAIOAK; });
   const raiz = document.documentElement;
   const DEF = raiz.dataset.def || 'eu';
   const botones = document.querySelectorAll('[data-pon]');

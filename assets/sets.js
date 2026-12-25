@@ -144,7 +144,7 @@ const SETS = [
   const cartel = names.dataset.forma === 'cartel';
   names.innerHTML = SETS.map((s, i) => cartel
     ? `<li data-i="${i}"><a href="${ytUrl(s[0])}" data-i="${i}">${esc(s[2])}<sup>${esc(s[1])}</sup></a><span class="sep" aria-hidden="true">/</span></li>`
-    : `<li data-i="${i}"><a href="${ytUrl(s[0])}" data-i="${i}"><span class="n">${esc(s[1])}</span><span class="nom">${esc(s[2])}</span></a></li>`
+    : `<li data-i="${i}"><a href="${ytUrl(s[0])}" data-i="${i}"><svg class="tri" viewBox="0 0 10 11" aria-hidden="true" focusable="false"><path d="M0 0 10 5.5 0 11z"/></svg><span class="nom">${esc(s[2])}</span><span class="n">${esc(s[1])}</span></a></li>`
   ).join(' ');
   const markLast = () => {
     const vis = names.querySelectorAll('li:not([hidden])');

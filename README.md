@@ -3,10 +3,12 @@
 Web de Encore Nature, colectivo y marca cultural de música electrónica del Gran Bilbao. Se publica con GitHub Pages desde la rama `main`: cada cambio que se guarda aquí sale en la web en uno o dos minutos.
 
 ## Páginas
-- `index.html`: la portada, que son las siete primeras páginas de la guía de identidad, y el paso a los Office Sets.
+- `index.html`: la portada, que son las siete primeras páginas de la guía de identidad.
 - `office-sets/index.html`: las más escuchadas, el reproductor y la lista con todas las sesiones.
 - `dosierra/index.html`: la propuesta de Encore Nature × Rumble Sound System. Los PDF están en `dosier/`.
 - `nor-gara/index.html`: solo lleva a "Quiénes somos", en la portada, para que los enlaces antiguos sigan funcionando.
+
+Las tres primeras terminan con los mismos tres botones: Office Sets, Propuesta e Inicio. En toda la web, lo que se pulsa lleva flecha o triángulo, o va subrayado; lo demás es para leer.
 
 El aspecto está en `assets/guia.css`; el idioma y la cabecera, en `assets/web.js`; las sesiones, en `assets/sets.js`.
 
@@ -33,10 +35,10 @@ En `assets/sets.js`, añade una línea al principio de la lista:
 
 El ID es lo que va después de `watch?v=` en el enlace de YouTube. El reproductor enseña la portada de la última sesión: súbela como `assets/office/os095.jpg` (la de cualquier vídeo está en `https://i.ytimg.com/vi/ID/maxresdefault.jpg`). Si falta, sale el fondo oscuro y funciona igual.
 
-El total se actualiza solo en la página de los Office Sets. En la portada hay que cambiar el 93 a mano: sale en el INDEX y en el separador "02", en los dos idiomas.
+Después cambia el total en `assets/web.js`, en la línea `const SAIOAK = 93;`, y se actualiza en toda la web.
 
 ## Cambiar las más escuchadas
-En `office-sets/index.html`, cada una es un bloque `<li>` dentro de `id="rail"`: cambia el enlace, el `data-id`, el nombre, el número, la duración y la imagen. Los nombres del INDEX están en `index.html`.
+En `office-sets/index.html`, cada una es un bloque `<li>` dentro de `id="rail"`: cambia el enlace, el `data-id`, el nombre, el número, la duración y la imagen.
 
 ## Ver los cambios al momento (en el portátil)
 Clona el repositorio y abre `index.html` en el navegador. Edita con cualquier editor y, al guardar y recargar, ves el cambio; con la extensión Live Server de VS Code se recarga sola. Cuando esté como queréis, commit y push.
