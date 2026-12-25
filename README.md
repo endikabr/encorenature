@@ -24,7 +24,7 @@ En la portada verás `<br class="g">` en medio de las frases en castellano: son 
 Están en `assets/guia/` (las de la guía y las del Rumble) y en `assets/fotos/` (mercado, parches y Sastraka). Sube la nueva con **Add file > Upload files** y el mismo nombre que la anterior, y la sustituye.
 
 ## Cambiar colores
-Están al principio de `assets/guia.css`, en `:root`: `--amarillo` y `--oscuro`. Se cambian una vez y valen para toda la web.
+Están al principio de `assets/guia.css`, en `:root`: `--verde` y `--oscuro`. Se cambian una vez y valen para toda la web. El color de la barra del móvil va aparte, en `theme-color`, al principio de `index.html`.
 
 ## Añadir un Office Set nuevo
 En `assets/sets.js`, añade una línea al principio de la lista:

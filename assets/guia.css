@@ -8,7 +8,7 @@
   unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
 
 :root{color-scheme:light;
-  --amarillo:#EDED21;          /* Verde 2 de la guía: portada y separadores */
+  --verde:#7FE52E;             /* portada, separadores y botones del final. La guía trae #EDED21; Fol lo pidió más verde */
   --oscuro:#001A24;            /* Negro de la guía: fondo del panel de logos */
   --letra:"Outfit","Avenir Next","Century Gothic",sans-serif;   /* parecida y libre; la de la guía es Gravita GEO */
   --m:clamp(22px,6.2vw,64px);  /* margen en móvil */
@@ -72,7 +72,7 @@ a:hover>.fle .fl,a:focus-visible>.fle .fl{stroke:#fff}
 @media (prefers-reduced-motion:reduce){.cab,.cab.flota,.cab.flota.ver{transition:none}}
 
 /* ---------- 1 · portada ---------- */
-.portada{background:var(--amarillo);min-height:100vh;min-height:100svh;padding:30px var(--m) 22px;display:flex;flex-direction:column}
+.portada{background:var(--verde);min-height:100vh;min-height:100svh;padding:30px var(--m) 22px;display:flex;flex-direction:column}
 .firma .n{font-size:22px;line-height:1;letter-spacing:.1em}
 .firma .s{font-size:13px;line-height:1;letter-spacing:.17em;font-variant-caps:small-caps;margin-top:9px;font-weight:400}
 .contacto{position:absolute;right:var(--m);top:32px;text-align:right;font-size:13.5px;line-height:1.75}
@@ -105,12 +105,12 @@ a.cap>ul{grid-column:1/-1}
 .panel .x{font-weight:200;font-size:52px;line-height:.7}
 
 /* ---------- 3 y 8 · separadores ---------- */
-.sep{display:block;position:relative;overflow:hidden;background:var(--amarillo);color:#000;text-decoration:none;min-height:88vh;min-height:88svh;padding:0}
+.sep{display:block;position:relative;overflow:hidden;background:var(--verde);color:#000;text-decoration:none;min-height:88vh;min-height:88svh;padding:0}
 .sep .iso{position:absolute;right:var(--m);top:84px;width:28vw;max-width:190px}
 .sep .iso svg{width:100%;height:auto}
 .rot{position:absolute;left:calc(var(--m) - 1vw);bottom:64px}
 .rot svg{height:1em}
-.rot path{fill:var(--amarillo)}
+.rot path{fill:var(--verde)}
 .rot .num{font-size:37vw;display:block;margin-bottom:-.02em}
 .rot .pal{font-size:var(--fit,27vw);display:flex;flex-wrap:wrap;gap:.1em .25em}
 
@@ -141,7 +141,7 @@ a.cap>ul{grid-column:1/-1}
 .dos .pie{margin:0;padding:18px var(--m) 26px}
 
 /* ---------- final de cada página: tres botones ---------- */
-.sigue{background:var(--amarillo);padding:70px var(--m) 44px}
+.sigue{background:var(--verde);padding:70px var(--m) 44px}
 .sigue.blanco{background:#fff}
 .sigue .iso{position:absolute;right:var(--m);top:54px;width:21vw;max-width:150px}
 .sigue .iso svg{width:100%;height:auto}
@@ -152,12 +152,12 @@ a.cap>ul{grid-column:1/-1}
 .puerta .pd{grid-column:1;margin-top:7px;font-size:16px;line-height:1.28;text-wrap:balance}
 .puerta .fle{grid-column:2;grid-row:1/3;width:58px}
 .puerta:hover,.puerta:focus-visible{background:#000}
-.puerta:hover>.fle .caja,.puerta:focus-visible>.fle .caja{fill:var(--amarillo);stroke:var(--amarillo)}
+.puerta:hover>.fle .caja,.puerta:focus-visible>.fle .caja{fill:var(--verde);stroke:var(--verde)}
 .puerta:hover>.fle .fl,.puerta:focus-visible>.fle .fl{stroke:#000}
 .puerta:focus-visible{outline-offset:-9px}
 
 /* ---------- contraportada ---------- */
-.fin{background:var(--amarillo);min-height:100vh;min-height:100svh;padding:0}
+.fin{background:var(--verde);min-height:100vh;min-height:100svh;padding:0}
 .fin .lomo{position:absolute;left:18px;bottom:0;top:0;width:30vw;max-width:170px}
 .fin .lomo svg{position:absolute;left:0;bottom:-16px;width:100%;height:auto}
 .fin .dc{min-height:inherit;padding:84px var(--m) 40px calc(min(30vw,170px) + 38px);display:flex;flex-direction:column}
@@ -301,8 +301,8 @@ a.cap>ul{grid-column:1/-1}
 /* ================= office sets ================= */
 .play{position:absolute;left:clamp(12px,1.6vw,20px);bottom:clamp(12px,1.6vw,20px);width:clamp(48px,4.4vw,66px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.35);display:grid;place-items:center}
 .play svg{width:34%;height:auto;fill:#fff;margin-left:9%}
-a:hover>.play,a:focus-visible>.play{border-color:var(--amarillo)}
-a:hover>.play svg,a:focus-visible>.play svg{fill:var(--amarillo)}
+a:hover>.play,a:focus-visible>.play{border-color:var(--verde)}
+a:hover>.play svg,a:focus-visible>.play svg{fill:var(--verde)}
 .blocked{display:grid;place-items:center;padding:24px;color:#fff;text-align:center;background:var(--oscuro)}
 .cubierta{position:relative;aspect-ratio:16/9;background:var(--oscuro);overflow:hidden}
 .cubierta>a,.cubierta>iframe,.cubierta>.blocked{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
