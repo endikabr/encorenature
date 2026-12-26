@@ -385,3 +385,14 @@ a:hover>.play svg,a:focus-visible>.play svg{fill:var(--verde)}
 @media (min-width:1000px){.t,.cap li,.pie,.dato,.contacto,.nombres,.buscar,.todas p,.indice .sub,.puerta .pd{font-weight:250}}
 @media (min-width:1600px){.t,.cap li,.pie,.dato,.contacto,.nombres,.buscar,.todas p,.indice .sub,.puerta .pd{font-weight:200}}
 
+/* ---------- intro: qué hacemos y «del pueblo y para el pueblo» ---------- */
+.lema .big{font-size:clamp(44px,14vw,104px);line-height:1.02;text-wrap:balance}
+.lema .big .eu{font-size:.82em;display:block}
+@media (min-width:1000px){
+  .par2{grid-template-columns:1fr 1fr;min-height:0}
+  .par2 .formato .t{max-width:calc(720*var(--u));padding-bottom:calc(20*var(--u))}
+  .lema{min-height:0}
+  .lema .big{font-size:calc(100*var(--u));line-height:1.02}
+  .lema .big .eu{font-size:.72em}
+}
+
