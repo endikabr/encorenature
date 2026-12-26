@@ -39,6 +39,8 @@ const SAIOAK = 93;   /* zenbat Office Set dauden: cuántas sesiones hay. Cámbia
   const cab = document.querySelector('.cab');
   if (!cab) return;
   let y0 = Math.max(0, scrollY);
+  /* si se entra por un enlace a mitad de página, empieza escondida */
+  if (y0 > 60) cab.classList.add('fuera');
   addEventListener('scroll', () => {
     const y = Math.max(0, scrollY), d = y - y0, casa = cab.classList.contains('flota');
     if (y > 8 && Math.abs(d) < 8) return;
