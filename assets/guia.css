@@ -8,7 +8,7 @@
   unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
 
 :root{color-scheme:light;
-  --verde:#7FE52E;             /* portada, separadores y botones del final. La guía trae #EDED21; Fol lo pidió más verde */
+  --verde:#80E331;             /* Verde 1 de la guía corregida (26 dic 2026): portada, separadores y botones del final */
   --oscuro:#001A24;            /* Negro de la guía: fondo del panel de logos */
   --letra:"Outfit","Avenir Next","Century Gothic",sans-serif;   /* parecida y libre; la de la guía es Gravita GEO */
   --m:clamp(22px,6.2vw,64px);  /* margen en móvil */
