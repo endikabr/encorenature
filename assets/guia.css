@@ -59,7 +59,7 @@ a:hover>.fle .fl,a:focus-visible>.fle .fl{stroke:#fff}
 .cab.flota{transform:translateY(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
 .cab.flota.ver,.cab.flota:focus-within{transform:none;visibility:visible;background:#fff;transition:transform .22s ease}
 .cab .logo{display:none;--wall:#fff}
-.cab .logo svg{display:block;width:100%;height:auto;fill:#000}
+.cab .logo svg{display:block;width:100%;height:auto;fill:#000;overflow:visible}
 .cab nav{display:flex;gap:0 clamp(14px,4vw,24px)}
 .cab nav a{text-decoration:none;padding:14px 0;white-space:nowrap}
 .cab nav a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.4em}
@@ -313,7 +313,7 @@ a:hover>.play svg,a:focus-visible>.play svg{fill:var(--verde)}
 
 .banner{margin-top:56px;height:clamp(104px,28vw,190px);overflow:hidden}   /* el del canal de YouTube, de lado a lado */
 .banner img{object-position:36% 30%}
-.sesiones{padding-inline:0;padding-top:24px}
+.sesiones{padding-inline:0;padding-top:34px}
 .tira{display:grid;grid-auto-flow:column;grid-auto-columns:calc(100cqw - 2*var(--m) - 20px);gap:12px;padding:0 var(--m) 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);overscroll-behavior-x:contain;scrollbar-width:none}
 .tira::-webkit-scrollbar{display:none}
 .tira li{scroll-snap-align:start}
@@ -321,7 +321,7 @@ a:hover>.play svg,a:focus-visible>.play svg{fill:var(--verde)}
 .tira li:last-child .cubierta{clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
 .dato{margin-top:12px;line-height:1.2}
 .bajo{padding:0 var(--m)}
-.fila{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:34px}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
 .flechas{display:flex;gap:8px;flex:none}
 .flechas button{display:block;width:58px;padding:0}
 .fila .h1{white-space:nowrap}
@@ -356,16 +356,16 @@ a:hover>.play svg,a:focus-visible>.play svg{fill:var(--verde)}
 @media (min-width:600px) and (max-width:999px){.nombres{columns:3}.tira{grid-auto-columns:62cqw}}
 @media (min-width:1000px){
   .banner{margin-top:max(56px,calc(96*var(--u)));height:calc(262*var(--u))}
-  .sesiones{padding:calc(40*var(--u)) 0 calc(96*var(--u));min-height:0}
+  .sesiones{padding:calc(62*var(--u)) 0 calc(96*var(--u));min-height:0}
   .tira{grid-auto-columns:calc(803.7*var(--u));gap:calc(44.65*var(--u));padding:0 calc(134*var(--u));scroll-padding-inline:calc(134*var(--u))}
   .tira .cubierta{aspect-ratio:auto;height:calc(477.2*var(--u))}
   .dato{margin-top:calc(15*var(--u));font-size:max(15px,calc(24*var(--u)));letter-spacing:.012em;line-height:1.0625}
   .bajo{padding:0 calc(134*var(--u))}
-  .fila{margin-top:calc(58.8*var(--u))}
+  .fila{margin-bottom:calc(42*var(--u))}
   .flechas{gap:calc(16*var(--u))}
   .flechas button{width:max(60px,calc(92*var(--u)))}
   .flechas path{stroke-width:max(1px,calc(1.5*var(--u)))}
-  .sesiones .t{margin-top:calc(31.2*var(--u));width:calc(806*var(--u))}
+  .sesiones .t{margin-top:calc(46*var(--u));width:calc(806*var(--u))}
   .repro{min-height:0;padding:calc(125.58*var(--u)) calc(134*var(--u)) calc(110*var(--u))}
   .repro .arriba{display:grid;grid-template-columns:calc(527*var(--u)) calc(1086.4*var(--u));column-gap:calc(38.65*var(--u));align-items:start}
   .repro .tx{order:-1}
