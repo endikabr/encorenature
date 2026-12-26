@@ -74,7 +74,9 @@ a:hover>.fle .fl,a:focus-visible>.fle .fl{stroke:#fff}
 /* ---------- 1 · portada ---------- */
 .portada{background:var(--verde);min-height:100vh;min-height:100svh;padding:30px var(--m) 22px;display:flex;flex-direction:column}
 .firma .n{font-size:22px;line-height:1;letter-spacing:.1em}
+.firma .n b{display:block;margin-top:.27em}
 .firma .s{font-size:13px;line-height:1;letter-spacing:.17em;font-variant-caps:small-caps;margin-top:9px;font-weight:400}
+.firma .s .es{letter-spacing:3.17px}.firma .s .eu{letter-spacing:2.45px}
 .contacto{position:absolute;right:var(--m);top:32px;text-align:right;font-size:13.5px;line-height:1.75}
 .contacto p:first-child{font-size:16px;line-height:1.2}
 .titulo{margin-top:auto}
@@ -177,7 +179,7 @@ a.cap>ul{grid-column:1/-1}
   .dos .foto{height:110vw}
 }
 @media (min-width:1000px){
-  .hoja,.sep,.cab{--u:calc(100cqw/1920)}
+  .hoja,.sep,.cab,.banner{--u:calc(100cqw/1920)}
   .cab{--u:calc(100vw/1920)}
   .hoja{--c:calc(25*var(--u));min-height:calc(1080*var(--u));padding:0}
   .trazo path{stroke-width:max(1px,calc(1.5*var(--u)))}
@@ -200,9 +202,9 @@ a.cap>ul{grid-column:1/-1}
   .firma{position:absolute;left:calc(134*var(--u));top:calc(99.5*var(--u))}
   .firma .n{font-size:calc(30*var(--u));letter-spacing:.235em}
   .firma .s{font-size:max(12.5px,calc(12*var(--u)));margin-top:calc(15*var(--u));line-height:.9}
-  /* la segunda línea, al ancho de la primera en los dos idiomas */
-  .firma .s .es{letter-spacing:calc((228*var(--u) - 8.125em)/17)}
-  .firma .s .eu{letter-spacing:calc((245*var(--u) - 8.54em)/18)}
+  /* «Música Electrónica», al ancho de «Underground» en los dos idiomas */
+  .firma .s .es{letter-spacing:calc((253.8*var(--u) - 8.125em)/17)}
+  .firma .s .eu{letter-spacing:calc((247.4*var(--u) - 8.54em)/18)}
   .contacto{right:calc(134*var(--u));top:calc(133*var(--u));font-size:max(13px,calc(12*var(--u)));line-height:max(21px,calc(25.5*var(--u)));letter-spacing:.012em}
   .contacto p:first-child{font-size:max(15px,calc(18*var(--u)));line-height:max(21px,calc(25.5*var(--u)))}
   .titulo{position:absolute;left:calc(134.7*var(--u));bottom:calc(125.5*var(--u));margin:0}
@@ -296,7 +298,7 @@ a.cap>ul{grid-column:1/-1}
   .fin .firma{position:static}
   .fin .t{margin-top:calc(31.2*var(--u))}
 }
-@supports not (width:1cqw){@media (min-width:1000px){.hoja,.sep{--u:calc(100vw/1920)}}}
+@supports not (width:1cqw){@media (min-width:1000px){.hoja,.sep,.banner{--u:calc(100vw/1920)}}}
 
 /* ================= office sets ================= */
 .play{position:absolute;left:clamp(12px,1.6vw,20px);bottom:clamp(12px,1.6vw,20px);width:clamp(48px,4.4vw,66px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.35);display:grid;place-items:center}
@@ -309,7 +311,9 @@ a:hover>.play svg,a:focus-visible>.play svg{fill:var(--verde)}
 .cubierta>.blocked{display:grid}
 .cubierta:has(iframe){clip-path:none!important}
 
-.sesiones{padding-inline:0}
+.banner{margin-top:56px;height:clamp(104px,28vw,190px);overflow:hidden}   /* el del canal de YouTube, de lado a lado */
+.banner img{object-position:36% 30%}
+.sesiones{padding-inline:0;padding-top:24px}
 .tira{display:grid;grid-auto-flow:column;grid-auto-columns:calc(100cqw - 2*var(--m) - 20px);gap:12px;padding:0 var(--m) 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);overscroll-behavior-x:contain;scrollbar-width:none}
 .tira::-webkit-scrollbar{display:none}
 .tira li{scroll-snap-align:start}
@@ -351,7 +355,8 @@ a:hover>.play svg,a:focus-visible>.play svg{fill:var(--verde)}
 @media (min-width:600px){.nombres .n{display:inline}}
 @media (min-width:600px) and (max-width:999px){.nombres{columns:3}.tira{grid-auto-columns:62cqw}}
 @media (min-width:1000px){
-  .sesiones{padding:calc(125.58*var(--u)) 0 calc(96*var(--u))}
+  .banner{margin-top:max(56px,calc(96*var(--u)));height:calc(262*var(--u))}
+  .sesiones{padding:calc(40*var(--u)) 0 calc(96*var(--u));min-height:0}
   .tira{grid-auto-columns:calc(803.7*var(--u));gap:calc(44.65*var(--u));padding:0 calc(134*var(--u));scroll-padding-inline:calc(134*var(--u))}
   .tira .cubierta{aspect-ratio:auto;height:calc(477.2*var(--u))}
   .dato{margin-top:calc(15*var(--u));font-size:max(15px,calc(24*var(--u)));letter-spacing:.012em;line-height:1.0625}
