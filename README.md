@@ -50,6 +50,6 @@ GitHub guarda todas las versiones: en la lista de cambios (Commits) o en el hist
 Settings > Collaborators > Add people, con su usuario de GitHub.
 
 ## Dominio
-GitHub > Settings > Pages > Custom domain. En los DNS del dominio: cuatro registros A para `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) y un CNAME para `www` que apunte a `endikabr.github.io`. Después, marcar "Enforce HTTPS".
+La web vive en https://encorenature.eus. El archivo `CNAME` le dice a GitHub qué dominio usar: no lo borres. El dominio está en cdmon, y sus DNS llevan cuatro registros A para `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) y un CNAME de `www` a `endikabr.github.io`.
 
 La letra es Outfit, libre (SIL Open Font License, `assets/fonts/OFL-Outfit.txt`).
