@@ -1,6 +1,6 @@
 # Encore Nature · web
 
-Web de Encore Nature, colectivo y marca cultural de música electrónica del Gran Bilbao. Se publica con GitHub Pages desde la rama `main`: cada cambio que se guarda aquí sale en la web en uno o dos minutos.
+Web de Encore Nature, colectivo de música electrónica de Bilbo. Se publica con GitHub Pages desde la rama `main`: cada cambio que se guarda aquí sale en la web en uno o dos minutos.
 
 ## Páginas
 - `index.html`: la portada, que son las siete primeras páginas de la guía de identidad.
